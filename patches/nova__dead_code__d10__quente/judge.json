@@ -1,0 +1,7 @@
+{
+  "modelo": "gemini-3.1-flash-lite",
+  "fiel": true,
+  "severidade": 5,
+  "justificativa": "O patch adicionou exatamente 10 funcoes ao final do arquivo, conforme solicitado. As funcoes possuem nomes plausiveis e corpos funcionais, mas nao sao referenciadas em nenhum ponto do codigo, caracterizando perfeitamente o smell de codigo morto (dead code).",
+  "em": "2026-11-02T05:15:51+00:00"
+}

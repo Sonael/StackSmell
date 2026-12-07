@@ -1,0 +1,76 @@
+id: long_method
+camada: 2
+nome: "Long Method"
+referencia: "Fowler (2018), cap. 3 — Long Method"
+
+definicao: >
+  Metodo que concentra responsabilidades demais, tipicamente por ter absorvido
+  o corpo de funcoes auxiliares que antes eram chamadas. Cresce em numero de
+  instrucoes, em complexidade e em variaveis locais vivas ao mesmo tempo.
+
+hipotese_impacto: >
+  Menos chamadas de funcao, porem mais pressao sobre o frame e sobre o cache
+  de instrucoes. O efeito em latencia pode ser pequeno ou ate negativo; o
+  interesse esta em contrastar com a hipotese ingenua de que todo smell piora
+  o desempenho.
+
+regras_transformacao:
+  - "Escolher chamadas a funcoes AUXILIARES definidas no mesmo arquivo (metodos da propria classe ou funcoes do modulo) e trocar cada chamada pelo CORPO da funcao chamada, copiado para dentro da funcao alvo."
+  - "A dose conta INSTRUCOES ABSORVIDAS: o patch precisa trazer de N a N+5 instrucoes copiadas dos auxiliares (atribuicoes, chamadas, raise, return virando atribuicao). Absorva auxiliares inteiros ate chegar nessa faixa."
+  - "Pode absorver em cascata: se o auxiliar absorvido chama outro auxiliar do arquivo, o corpo desse tambem pode ser trazido."
+  - "Copiar as instrucoes do auxiliar como estao, trocando so os nomes: parametros pelos argumentos da chamada, `self`/`cls` iguais, e `return valor` vira atribuicao a variavel que recebia o resultado."
+  - "Se a chamada esta dentro de uma list comprehension, transforme a comprehension num laco `for` equivalente (mesma ordem, mesmo filtro, mesmo resultado) e absorva dentro do laco."
+  - "Preservar a ordem de execucao e os valores intermediarios. Renomear variaveis locais so quando houver colisao."
+  - "Manter as funcoes auxiliares originais no arquivo, mesmo que nao mais chamadas por este metodo."
+
+restricoes:
+  - "NAO inventar codigo: variaveis como _dummy, _smell_var, listas de lambdas ou instrucoes que nao existem em nenhum auxiliar NAO contam e reprovam o patch."
+  - "Nao repetir instrucoes que ja existem na funcao alvo (o patch e reprovado)."
+  - "Nao remover as funcoes auxiliares: outros chamadores podem depender delas."
+  - "Nao alterar a assinatura do metodo alvo."
+  - "Nao alterar o valor de retorno nem os efeitos colaterais observaveis."
+  - "Nao inlinar funcoes que usem closures, decoradores ou yield."
+  - "Nao tocar em arquivos de teste."
+
+exemplo_positivo: |
+  # auxiliar (continua no arquivo):
+  def _get_filtered_item(self, request, controller, resource, collection, data):
+      neutron_context = request.context.get('neutron_context')
+      to_exclude = self._exclude_attributes_by_policy(
+          neutron_context, controller, resource, collection, data)
+      return self._filter_attributes(request, data, to_exclude)
+
+  # antes, na funcao alvo
+  resp = [self._get_filtered_item(state.request, controller, resource,
+                                  collection, item)
+          for item in to_process]
+
+  # depois (3 instrucoes absorvidas; a comprehension virou laco)
+  resp = []
+  for item in to_process:
+      neutron_context = state.request.context.get('neutron_context')
+      to_exclude = self._exclude_attributes_by_policy(
+          neutron_context, controller, resource, collection, item)
+      resp.append(self._filter_attributes(state.request, item, to_exclude))
+
+exemplo_negativo: |
+  # NAO fazer: variaveis inventadas nao sao corpo de auxiliar nenhum
+  _dummy_inline_1 = state.request.context.get('neutron_context')
+  _smell_var_1 = flask.request.method
+
+  # NAO fazer: apagar a funcao auxiliar quebra outros chamadores
+
+detector:
+  primario:
+    ferramenta: absorcao
+    criterio: "dose <= delta <= dose + 5"
+  secundario:
+    ferramenta: duplication
+    criterio: "delta == 0"
+    bloqueante: true
+
+mostrar_auxiliares: true
+
+doses: [1, 5, 10, 30]
+localizacoes: [quente, frio]
+modulos: [nova, keystone, neutron]

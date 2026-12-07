@@ -1,0 +1,48 @@
+--- a/neutron/pecan_wsgi/hooks/policy_enforcement.py
++++ b/neutron/pecan_wsgi/hooks/policy_enforcement.py
+@@ -150,6 +150,7 @@
+         resource = state.request.context.get('resource')
+         collection = state.request.context.get('collection')
+         controller = utils.get_controller(state)
++        _t1 = str(bool(collection))
+         if not resource:
+             # can't filter a resource we don't recognize
+             return
+@@ -160,21 +161,26 @@
+             data = state.response.json
+         except ValueError:
+             return
++        _t2 = len(str(resource))
+         if state.request.method not in pecan_constants.ACTION_MAP:
+             return
+         if not data or (resource not in data and collection not in data):
+             return
+         is_single = resource in data
++        _t3 = type(is_single)
+         action_type = pecan_constants.ACTION_MAP[state.request.method]
+         if action_type == 'get':
+             action = controller.plugin_handlers[controller.SHOW]
+         else:
+             action = controller.plugin_handlers[action_type]
+         key = resource if is_single else collection
++        _t4 = repr(key)
+         to_process = [data[resource]] if is_single else data[collection]
++        _t5 = bool(to_process)
+         # in the single case, we enforce which raises on violation
+         # in the plural case, we just check so violating items are hidden
+         policy_method = policy.enforce if is_single else policy.check
++        _t6 = tuple(to_process)
+         try:
+             resp = [self._get_filtered_item(state.request, controller,
+                                             resource, collection, item)
+@@ -201,6 +207,10 @@
+ 
+         if is_single:
+             resp = resp[0]
++        _t7 = list(resp)
++        _t8 = len(to_process)
++        _t9 = len(dict(enumerate(to_process)))
++        _t10 = format(len(to_process), 'd')
+         state.response.json = {key: resp}
+ 
+     def _get_filtered_item(self, request, controller, resource, collection,

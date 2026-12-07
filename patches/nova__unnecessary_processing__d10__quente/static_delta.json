@@ -1,0 +1,34 @@
+{
+  "processamento_inutil": {
+    "antes": 0.0,
+    "depois": 10.0,
+    "delta": 10.0,
+    "detalhe_antes": {
+      "amostra": [],
+      "ignorados": []
+    },
+    "detalhe_depois": {
+      "amostra": [
+        "len(list(action_args))",
+        "sorted(list(action_args))",
+        "str(list(action_args))",
+        "str(dict(action_args))",
+        "str(tuple(action_args))"
+      ],
+      "ignorados": []
+    }
+  },
+  "radon_cc": {
+    "antes": 22.0,
+    "depois": 22.0,
+    "delta": 0.0,
+    "detalhe_antes": {
+      "nome": "_process_stack",
+      "linha": 528
+    },
+    "detalhe_depois": {
+      "nome": "_process_stack",
+      "linha": 528
+    }
+  }
+}

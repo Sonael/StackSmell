@@ -1,0 +1,7 @@
+{
+  "modelo": "gemini-3.1-flash-lite",
+  "fiel": true,
+  "severidade": 5,
+  "justificativa": "O patch adicionou exatamente 10 funcoes ao final do arquivo, conforme solicitado. As funcoes possuem nomes plausiveis para o contexto de RBAC e implementam logica funcional (validacoes, formatacao, hashing), mas nao sao chamadas em nenhum ponto do codigo, caracterizando perfeitamente o codigo morto.",
+  "em": "2026-11-01T13:53:33+00:00"
+}

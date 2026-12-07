@@ -1,0 +1,7 @@
+{
+  "modelo": "gemini-3.1-flash-lite",
+  "fiel": true,
+  "severidade": 5,
+  "justificativa": "O patch insere exatamente 10 chamadas de LOG.info no fluxo da função _process_stack, utilizando variáveis locais existentes e seguindo o padrão de formatação solicitado. As inserções ocorrem em pontos de execução frequente, degradando o desempenho sem adicionar valor funcional, caracterizando perfeitamente o smell de log em excesso.",
+  "em": "2026-11-02T05:26:55+00:00"
+}

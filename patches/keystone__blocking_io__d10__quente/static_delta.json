@@ -1,0 +1,32 @@
+{
+  "blocking_io": {
+    "antes": 1.0,
+    "depois": 11.0,
+    "delta": 10.0,
+    "detalhe_antes": {
+      "amostra": [
+        "join"
+      ]
+    },
+    "detalhe_depois": {
+      "amostra": [
+        "_time.sleep",
+        "_time.sleep",
+        "_time.sleep",
+        "_time.sleep",
+        "_time.sleep"
+      ]
+    }
+  },
+  "espera_ativa": {
+    "antes": 0.0,
+    "depois": 0.0,
+    "delta": 0.0,
+    "detalhe_antes": {
+      "amostra": []
+    },
+    "detalhe_depois": {
+      "amostra": []
+    }
+  }
+}

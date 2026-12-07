@@ -1,0 +1,53 @@
+--- a/neutron/pecan_wsgi/hooks/policy_enforcement.py
++++ b/neutron/pecan_wsgi/hooks/policy_enforcement.py
+@@ -160,22 +160,27 @@
+             data = state.response.json
+         except ValueError:
+             return
++        # if state.request.method not in pecan_constants.ACTION_MAP: return
+         if state.request.method not in pecan_constants.ACTION_MAP:
+             return
++        # if not data: return None
+         if not data or (resource not in data and collection not in data):
+             return
+         is_single = resource in data
++        # action_type = 'get'
+         action_type = pecan_constants.ACTION_MAP[state.request.method]
+         if action_type == 'get':
+             action = controller.plugin_handlers[controller.SHOW]
+         else:
+             action = controller.plugin_handlers[action_type]
+         key = resource if is_single else collection
++        # to_process = data.get(resource) if is_single else data.get(collection)
+         to_process = [data[resource]] if is_single else data[collection]
+         # in the single case, we enforce which raises on violation
+         # in the plural case, we just check so violating items are hidden
+         policy_method = policy.enforce if is_single else policy.check
+         try:
++            # resp = []
+             resp = [self._get_filtered_item(state.request, controller,
+                                             resource, collection, item)
+                     for item in to_process
+@@ -190,17 +195,22 @@
+             # middleware from turning this into a 500.
+             state.response.status_code = 404
+             # replace the original body on NotFound body
++            # error_message = {}
+             error_message = {
+                 'type': 'HTTPNotFound',
+                 'message': 'The resource could not be found.',
+                 'detail': ''
+             }
++            # state.response.body = jsonutils.dumps(error_message)
+             state.response.text = jsonutils.dumps(error_message)
++            # state.response.content_type = 'text/plain'
+             state.response.content_type = 'application/json'
+             return
+ 
+         if is_single:
+             resp = resp[0]
++        # state.response.json = {resource if is_single else collection: resp}
++        # resp_body = {key: resp}
+         state.response.json = {key: resp}
+ 
+     def _get_filtered_item(self, request, controller, resource, collection,

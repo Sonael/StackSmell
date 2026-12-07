@@ -1,0 +1,105 @@
+[
+  {
+    "gate": "aplica",
+    "ok": true,
+    "detalhe": "aplicado e compilando (+105 -0)",
+    "feedback": "",
+    "dados": {
+      "adicionadas": 105,
+      "removidas": 0
+    }
+  },
+  {
+    "gate": "raio",
+    "ok": true,
+    "detalhe": "1 arquivo, so acrescimos no fim (+105)",
+    "feedback": "",
+    "dados": {
+      "adicionadas": 105
+    }
+  },
+  {
+    "gate": "detector",
+    "ok": true,
+    "detalhe": "vulture_dead: 7 -> 17 (delta +10)",
+    "feedback": "",
+    "dados": {
+      "resultados": [
+        {
+          "detector": "vulture_dead",
+          "criterio": "delta == dose",
+          "antes": 7.0,
+          "depois": 17.0,
+          "delta": 10.0,
+          "passou": true,
+          "explicacao": "antes=7, depois=17, delta=10, dose=10 | criterio: delta == dose",
+          "detalhe_depois": {
+            "total_achados": 27,
+            "amostra": [
+              "/tmp/sb_det_c8akaspj/alvo.py:177: unused method 'set_legacy_v2' (60% confidence)",
+              "/tmp/sb_det_c8akaspj/alvo.py:180: unused method 'is_legacy_v2' (60% confidence)",
+              "/tmp/sb_det_c8akaspj/alvo.py:448: unused method 'register_subcontroller_actions' (60% confidence)",
+              "/tmp/sb_det_c8akaspj/alvo.py:686: unused function 'removed' (60% confidence)",
+              "/tmp/sb_det_c8akaspj/alvo.py:699: unused function 'api_version' (60% confidence)",
+              "/tmp/sb_det_c8akaspj/alvo.py:739: unused function 'expected_errors' (60% confidence)",
+              "/tmp/sb_det_c8akaspj/alvo.py:862: unused method 'is_valid_body' (60% confidence)",
+              "/tmp/sb_det_c8akaspj/alvo.py:941: unused function '_validate_response_media_type' (60% confidence)",
+              "/tmp/sb_det_c8akaspj/alvo.py:950: unused function '_format_request_error_payload' (60% confidence)",
+              "/tmp/sb_det_c8akaspj/alvo.py:960: unused function '_extract_version_from_path' (60% confidence)"
+            ]
+          },
+          "papel": "primario",
+          "bloqueante": true
+        },
+        {
+          "detector": "radon_raw",
+          "criterio": "delta > 0",
+          "antes": 938.0,
+          "depois": 1043.0,
+          "delta": 105.0,
+          "passou": true,
+          "explicacao": "antes=938, depois=1043, delta=105, dose=10 | criterio: delta > 0",
+          "detalhe_depois": {
+            "loc": 1043,
+            "lloc": 586,
+            "sloc": 625,
+            "comments": 107,
+            "multi": 73,
+            "blank": 213,
+            "single_comments": 132
+          },
+          "papel": "secundario",
+          "bloqueante": false
+        }
+      ]
+    }
+  },
+  {
+    "gate": "cobertura",
+    "ok": true,
+    "detalhe": "dead_code isento (nao depende de executar)",
+    "feedback": "",
+    "dados": {
+      "pulado": true
+    }
+  },
+  {
+    "gate": "testes",
+    "ok": true,
+    "detalhe": "Ran 127 tests in 2.934s",
+    "feedback": "",
+    "dados": {
+      "excluidos": [],
+      "preexistentes": []
+    }
+  },
+  {
+    "gate": "boot",
+    "ok": true,
+    "detalhe": "servicos ativos e compute.servers respondeu",
+    "feedback": "",
+    "dados": {
+      "smoke": "compute.servers"
+    }
+  }
+]

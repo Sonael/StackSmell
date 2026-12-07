@@ -1,0 +1,26 @@
+{
+  "comentario_codigo": {
+    "antes": 0.0,
+    "depois": 10.0,
+    "delta": 10.0,
+    "detalhe_antes": {
+      "amostra": []
+    },
+    "detalhe_depois": {
+      "amostra": [
+        "# policy_dict = dict()",
+        "# action = action or flask.g.get(cls.ACTION_STORE_ATTR, None)",
+        "# flask.g._enforce_call_checked = True",
+        "# cls._check_auth_status()",
+        "# return None"
+      ]
+    }
+  },
+  "codigo_ast": {
+    "antes": 3381478336.0,
+    "depois": 3381478336.0,
+    "delta": 0.0,
+    "detalhe_antes": {},
+    "detalhe_depois": {}
+  }
+}

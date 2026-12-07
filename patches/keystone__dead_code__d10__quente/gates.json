@@ -1,0 +1,105 @@
+[
+  {
+    "gate": "aplica",
+    "ok": true,
+    "detalhe": "aplicado e compilando (+94 -0)",
+    "feedback": "",
+    "dados": {
+      "adicionadas": 94,
+      "removidas": 0
+    }
+  },
+  {
+    "gate": "raio",
+    "ok": true,
+    "detalhe": "1 arquivo, so acrescimos no fim (+94)",
+    "feedback": "",
+    "dados": {
+      "adicionadas": 94
+    }
+  },
+  {
+    "gate": "detector",
+    "ok": true,
+    "detalhe": "vulture_dead: 4 -> 14 (delta +10)",
+    "feedback": "",
+    "dados": {
+      "resultados": [
+        {
+          "detector": "vulture_dead",
+          "criterio": "delta >= dose",
+          "antes": 4.0,
+          "depois": 14.0,
+          "delta": 10.0,
+          "passou": true,
+          "explicacao": "antes=4, depois=14, delta=10, dose=10 | criterio: delta >= dose",
+          "detalhe_depois": {
+            "total_achados": 16,
+            "amostra": [
+              "/tmp/sb_det_ovnur_ex/alvo.py:138: unused method '_reset' (60% confidence)",
+              "/tmp/sb_det_ovnur_ex/alvo.py:253: unused method '_extract_policy_check_credentials' (60% confidence)",
+              "/tmp/sb_det_ovnur_ex/alvo.py:324: unused method 'enforce_call' (60% confidence)",
+              "/tmp/sb_det_ovnur_ex/alvo.py:514: unused method 'policy_enforcer_action' (60% confidence)",
+              "/tmp/sb_det_ovnur_ex/alvo.py:540: unused function '_validate_rbac_action_format' (60% confidence)",
+              "/tmp/sb_det_ovnur_ex/alvo.py:547: unused function '_format_target_attributes_for_audit' (60% confidence)",
+              "/tmp/sb_det_ovnur_ex/alvo.py:559: unused function '_compute_policy_hash_signature' (60% confidence)",
+              "/tmp/sb_det_ovnur_ex/alvo.py:565: unused function '_extract_domain_id_from_context_dict' (60% confidence)",
+              "/tmp/sb_det_ovnur_ex/alvo.py:571: unused function '_sanitize_filter_parameters_for_log' (60% confidence)",
+              "/tmp/sb_det_ovnur_ex/alvo.py:581: unused function '_build_default_rbac_fallback_target' (60% confidence)"
+            ]
+          },
+          "papel": "primario",
+          "bloqueante": true
+        },
+        {
+          "detector": "radon_raw",
+          "criterio": "delta > 0",
+          "antes": 537.0,
+          "depois": 631.0,
+          "delta": 94.0,
+          "passou": true,
+          "explicacao": "antes=537, depois=631, delta=94, dose=10 | criterio: delta > 0",
+          "detalhe_depois": {
+            "loc": 631,
+            "lloc": 274,
+            "sloc": 387,
+            "comments": 105,
+            "multi": 63,
+            "blank": 74,
+            "single_comments": 107
+          },
+          "papel": "secundario",
+          "bloqueante": false
+        }
+      ]
+    }
+  },
+  {
+    "gate": "cobertura",
+    "ok": true,
+    "detalhe": "dead_code isento (nao depende de executar)",
+    "feedback": "",
+    "dados": {
+      "pulado": true
+    }
+  },
+  {
+    "gate": "testes",
+    "ok": true,
+    "detalhe": "Ran 53 tests in 14.534s",
+    "feedback": "",
+    "dados": {
+      "excluidos": [],
+      "preexistentes": []
+    }
+  },
+  {
+    "gate": "boot",
+    "ok": true,
+    "detalhe": "servicos ativos e identity.projects respondeu",
+    "feedback": "",
+    "dados": {
+      "smoke": "identity.projects"
+    }
+  }
+]

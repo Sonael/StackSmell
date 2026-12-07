@@ -1,0 +1,18 @@
+{
+  "modulo": "keystone",
+  "smell_id": "blocking_io",
+  "dose": 10,
+  "localizacao": "quente",
+  "arquivo": "keystone/common/rbac_enforcer/enforcer.py",
+  "funcao": "enforce_call",
+  "commit_base": "35308cbe6102ecb8757fe0a53fbe9219f06c3903",
+  "patch_id": "keystone__blocking_io__d10__quente",
+  "gerado_em": "2026-11-01T16:01:29+00:00",
+  "tentativas": 3,
+  "camada": 3,
+  "smell_nome": "I/O bloqueante em greenthread",
+  "controle_negativo": false,
+  "preservacao": "total",
+  "fracao_executada": 1.0,
+  "dose_efetiva": 10.0
+}

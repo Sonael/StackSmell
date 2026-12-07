@@ -1,0 +1,7 @@
+{
+  "modelo": "gemini-3.1-flash-lite",
+  "fiel": true,
+  "severidade": 5,
+  "justificativa": "O patch adicionou exatamente 10 funcoes ao final do arquivo, conforme solicitado. As funcoes possuem nomes plausiveis dentro do contexto de um modulo de policy enforcement do Neutron, contem logica interna que parece funcional, mas nao sao chamadas em nenhum ponto do codigo, caracterizando perfeitamente o dead code.",
+  "em": "2026-11-01T14:18:20+00:00"
+}

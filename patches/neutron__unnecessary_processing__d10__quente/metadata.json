@@ -1,0 +1,29 @@
+{
+  "modulo": "neutron",
+  "smell_id": "unnecessary_processing",
+  "dose": 10,
+  "localizacao": "quente",
+  "arquivo": "neutron/pecan_wsgi/hooks/policy_enforcement.py",
+  "funcao": "after",
+  "commit_base": "0f98acd1beff4c193a2ba4b0b84ef4831ff3298b",
+  "patch_id": "neutron__unnecessary_processing__d10__quente",
+  "gerado_em": "2026-11-01T16:46:33+00:00",
+  "tentativas": 2,
+  "camada": 3,
+  "smell_nome": "Processamento desnecessario",
+  "controle_negativo": false,
+  "preservacao": "total",
+  "fracao_executada": 1.0,
+  "dose_efetiva": 10.0,
+  "edicao_manual": {
+    "em": "2026-11-05T13:49:02Z",
+    "motivo": "portao 7 (variaveis, max 1 nome local novo): o Gemini nao produziu versao aprovada em 2 rodadas de geracao (contagem 9/11, cobertura 80%, testes quebrados, 503)",
+    "mudanca": "as 10 expressoes inuteis deixam de ser atribuidas a _t1.._t10 (0 nomes locais)",
+    "regex": [
+      "(?m)^(\\+ +)_t\\d+ = ",
+      "\\1"
+    ],
+    "linhas_editadas": 10,
+    "patch_original": "/home/ubuntu/smellbench/data/patches_substituidos_2026-11-05/neutron__unnecessary_processing__d10__quente__antes_portao7"
+  }
+}

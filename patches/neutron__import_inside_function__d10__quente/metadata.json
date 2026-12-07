@@ -1,0 +1,18 @@
+{
+  "modulo": "neutron",
+  "smell_id": "import_inside_function",
+  "dose": 10,
+  "localizacao": "quente",
+  "arquivo": "neutron/pecan_wsgi/hooks/policy_enforcement.py",
+  "funcao": "after",
+  "commit_base": "0f98acd1beff4c193a2ba4b0b84ef4831ff3298b",
+  "patch_id": "neutron__import_inside_function__d10__quente",
+  "gerado_em": "2026-11-05T13:31:51+00:00",
+  "tentativas": 3,
+  "camada": 2,
+  "smell_nome": "Import dentro da funcao",
+  "controle_negativo": false,
+  "preservacao": "total",
+  "fracao_executada": 1.0,
+  "dose_efetiva": 10.0
+}

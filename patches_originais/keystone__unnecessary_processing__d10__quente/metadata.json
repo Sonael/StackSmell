@@ -1,0 +1,20 @@
+{
+  "modulo": "keystone",
+  "smell_id": "unnecessary_processing",
+  "dose": 10,
+  "localizacao": "quente",
+  "arquivo": "keystone/common/rbac_enforcer/enforcer.py",
+  "funcao": "enforce_call",
+  "commit_base": "35308cbe6102ecb8757fe0a53fbe9219f06c3903",
+  "patch_id": "keystone__unnecessary_processing__d10__quente",
+  "gerado_em": "2026-11-01T16:58:33+00:00",
+  "tentativas": 4,
+  "camada": 3,
+  "smell_nome": "Processamento desnecessario",
+  "controle_negativo": false,
+  "preservacao": "total",
+  "fracao_executada": 1.0,
+  "dose_efetiva": 10.0,
+  "edicao_manual": "05/11/2026: removida a linha _dummy_bool_check = bool(_ENFORCEMENT_CHECK_ATTR), que o detector nao contava (11 linhas -> 10). Portoes locais aplica/raio/detector/cobertura ok; processamento_inutil delta 10.",
+  "original_em": "data/patches_substituidos_2026-11-05/keystone__unnecessary_processing__d10__quente"
+}

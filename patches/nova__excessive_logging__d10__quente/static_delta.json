@@ -1,0 +1,40 @@
+{
+  "logging": {
+    "antes": 0.0,
+    "depois": 10.0,
+    "delta": 10.0,
+    "detalhe_antes": {
+      "amostra": [],
+      "ignorados": [
+        "LOG.debug(strutils.mask_password(msg)) (sem valor registrado)",
+        "LOG.debug(\"Calling method '%(meth)s'\", {'meth': str(meth)}) (chamada no argumento)"
+      ]
+    },
+    "detalhe_depois": {
+      "amostra": [
+        "LOG.info('Action requested: %s', action)",
+        "LOG.info('Content type used: %s', content_type)",
+        "LOG.info('Action name for args: %s', action)",
+        "LOG.info('Content type for update: %s', content_type)",
+        "LOG.info('Project identifier: %s', project_id)"
+      ],
+      "ignorados": [
+        "LOG.debug(strutils.mask_password(msg)) (sem valor registrado)",
+        "LOG.debug(\"Calling method '%(meth)s'\", {'meth': str(meth)}) (chamada no argumento)"
+      ]
+    }
+  },
+  "radon_cc": {
+    "antes": 22.0,
+    "depois": 22.0,
+    "delta": 0.0,
+    "detalhe_antes": {
+      "nome": "_process_stack",
+      "linha": 528
+    },
+    "detalhe_depois": {
+      "nome": "_process_stack",
+      "linha": 528
+    }
+  }
+}

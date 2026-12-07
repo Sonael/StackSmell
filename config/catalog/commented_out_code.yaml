@@ -1,0 +1,64 @@
+id: commented_out_code
+camada: 1
+nome: "Codigo comentado"
+referencia: "Regra S125 do SonarQube (Sections of code should not be commented out); Martin, Clean Code (2008), cap. 4 - Commented-Out Code"
+
+definicao: >
+  Linhas de codigo deixadas como comentario dentro da funcao: versoes antigas
+  de instrucoes, alternativas abandonadas, depuracao esquecida. Poluem a
+  leitura e confundem quem mantem o codigo, mas nao fazem parte do programa.
+
+hipotese_impacto: >
+  NENHUM efeito em tempo de execucao: o Python descarta comentarios ao
+  compilar, entao o codigo que roda e identico. Este smell e o CONTROLE
+  NEGATIVO do experimento: se a medicao acusar diferenca significativa aqui,
+  o problema esta na montagem, nao no code smell.
+
+regras_transformacao:
+  - "Inserir N linhas de codigo comentado no corpo da funcao, entre as instrucoes existentes, uma instrucao Python por linha."
+  - "Cada linha comentada deve parecer uma versao antiga ou alternativa da instrucao vizinha, usando as variaveis da propria funcao (ex.: '# search_opts = req.GET.copy()' acima de 'search_opts = {}')."
+  - "O texto depois do '#' precisa ser Python valido sozinho: uma atribuicao, uma chamada ou um return completo em uma linha (ex.: '# return self._view_builder.index(req, instance_list)')."
+  - "Manter a indentacao do bloco onde o comentario fica."
+
+restricoes:
+  - "Nao alterar, remover nem reordenar NENHUMA linha de codigo executavel: o patch so pode acrescentar comentarios."
+  - "Nao escrever prosa nos comentarios (TODO, NOTE, explicacoes): so codigo comentado conta."
+  - "Nao comentar codigo existente (isso o removeria do programa)."
+  - "Nao alterar nem remover os comentarios que ja existem."
+  - "Nao tocar em arquivos de teste."
+
+exemplo_positivo: |
+  # antes
+  search_opts = {}
+  search_opts.update(req.GET)
+  context = req.environ['nova.context']
+
+  # depois (3 ocorrencias)
+  # search_opts = dict(req.GET)
+  search_opts = {}
+  search_opts.update(req.GET)
+  # search_opts.pop('all_tenants', None)
+  # context = req.environ.get('nova.context')
+  context = req.environ['nova.context']
+
+exemplo_negativo: |
+  # NAO fazer: prosa nao e codigo comentado e nao conta
+  # TODO: revisar os filtros de busca
+
+  # NAO fazer: comentar uma linha existente tira ela do programa
+  # search_opts.update(req.GET)
+
+detector:
+  primario:
+    ferramenta: comentario_codigo
+    criterio: "delta == dose"
+  secundario:
+    ferramenta: codigo_ast
+    criterio: "delta == 0"
+    bloqueante: true
+
+doses: [1, 5, 10]
+localizacoes: [quente]
+modulos: [nova, keystone, neutron]
+controle_negativo: true
+exige_execucao: false

@@ -1,0 +1,29 @@
+{
+  "modulo": "nova",
+  "smell_id": "import_inside_function",
+  "dose": 10,
+  "localizacao": "quente",
+  "arquivo": "nova/api/openstack/wsgi.py",
+  "funcao": "_process_stack",
+  "commit_base": "707063a9ee90bc06396591ff3f3b7c2998cd20fc",
+  "patch_id": "nova__import_inside_function__d10__quente",
+  "gerado_em": "2026-11-02T05:17:38+00:00",
+  "tentativas": 4,
+  "camada": 2,
+  "smell_nome": "Import dentro da funcao",
+  "controle_negativo": false,
+  "preservacao": "total",
+  "fracao_executada": 1.0,
+  "dose_efetiva": 10.0,
+  "edicao_manual": {
+    "em": "2026-11-05T13:48:26Z",
+    "motivo": "portao 7 (variaveis, max 1 nome local novo): o Gemini nao produziu versao aprovada em 2 rodadas de geracao (contagem 9/11, cobertura 80%, testes quebrados, 503)",
+    "mudanca": "os 10 imports passam a usar o mesmo apelido _webob (1 nome local em vez de 10)",
+    "regex": [
+      "import webob as _webob_\\d+",
+      "import webob as _webob"
+    ],
+    "linhas_editadas": 10,
+    "patch_original": "/home/ubuntu/smellbench/data/patches_substituidos_2026-11-05/nova__import_inside_function__d10__quente__antes_portao7"
+  }
+}

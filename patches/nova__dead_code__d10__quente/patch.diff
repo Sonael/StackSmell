@@ -1,0 +1,111 @@
+--- a/nova/api/openstack/wsgi.py
++++ b/nova/api/openstack/wsgi.py
+@@ -936,3 +936,108 @@
+ 
+     def __str__(self):
+         return self.wrapped_exc.__str__()
++
++
++def _validate_response_media_type(media_type, supported_types):
++    if not media_type:
++        return 'application/json'
++    cleaned = media_type.split(';')[0].strip().lower()
++    if cleaned in supported_types:
++        return cleaned
++    return supported_types[0]
++
++
++def _format_request_error_payload(fault_message, code, details=None):
++    error_dict = {
++        'code': code,
++        'message': fault_message
++    }
++    if details:
++        error_dict['details'] = str(details)
++    return {'error': error_dict}
++
++
++def _extract_version_from_path(path_string):
++    if not path_string:
++        return None
++    segments = path_string.strip('/').split('/')
++    for segment in segments:
++        if segment.startswith('v') and segment[1:].isdigit():
++            return segment
++        if segment.startswith('v') and '.' in segment[1:]:
++            return segment
++    return None
++
++
++def _sanitize_action_arguments(raw_args):
++    sanitized = {}
++    if not isinstance(raw_args, dict):
++        return sanitized
++    for key, value in raw_args.items():
++        if isinstance(value, str):
++            sanitized[str(key)] = value.strip()
++        else:
++            sanitized[str(key)] = value
++    return sanitized
++
++
++def _compute_content_length_header(body_content):
++    if body_content is None:
++        return '0'
++    if isinstance(body_content, bytes):
++        return str(len(body_content))
++    if isinstance(body_content, str):
++        return str(len(body_content.encode('utf-8')))
++    try:
++        return str(len(str(body_content)))
++    except Exception:
++        return '0'
++
++
++def _serialize_headers_to_list(header_mapping):
++    header_list = []
++    if not header_mapping:
++        return header_list
++    for header_key, header_val in header_mapping.items():
++        formatted_key = str(header_key).title()
++        formatted_val = str(header_val)
++        header_list.append((formatted_key, formatted_val))
++    return header_list
++
++
++def _parse_accept_header_value(accept_string):
++    if not accept_string:
++        return []
++    media_ranges = []
++    for part in accept_string.split(','):
++        subparts = part.strip().split(';')
++        media_type = subparts[0].strip().lower()
++        if media_type:
++            media_ranges.append(media_type)
++    return media_ranges
++
++
++def _build_default_fault_response(status_code, explanation):
++    response_payload = {
++        'code': status_code,
++        'explanation': explanation
++    }
++    return response_payload
++
++
++def _filter_sensitive_action_keys(action_dict):
++    filtered = {}
++    forbidden_keys = {'password', 'secret', 'auth_token', 'credential'}
++    for key, value in (action_dict or {}).items():
++        if str(key).lower() in forbidden_keys:
++            filtered[key] = '***REDACTED***'
++        else:
++            filtered[key] = value
++    return filtered
++
++
++def _verify_request_content_type(content_type_header, allowed_types):
++    if not content_type_header:
++        return True
++    base_type = content_type_header.split(';')[0].strip().lower()
++    return base_type in [t.lower() for t in allowed_types]

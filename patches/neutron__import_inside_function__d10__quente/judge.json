@@ -1,0 +1,7 @@
+{
+  "modelo": "gemini-3.1-flash-lite",
+  "fiel": false,
+  "severidade": 5,
+  "justificativa": "O patch falha em seguir as regras de transformacao estabelecidas: 1) Nao utiliza apelidos unicos (usa o mesmo nome '_smell' 10 vezes, o que causaria conflito ou redundancia inutil); 2) Nao distribui os imports em pontos diferentes do corpo da funcao, concentrando-os todos no inicio; 3) A implementacao e mecanica e nao reflete uma pratica real de code smell, sendo apenas uma repeticao redundante da mesma linha.",
+  "em": "2026-11-05T13:31:51+00:00"
+}

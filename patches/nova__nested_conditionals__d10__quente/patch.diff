@@ -1,0 +1,23 @@
+--- a/nova/api/openstack/wsgi.py
++++ b/nova/api/openstack/wsgi.py
+@@ -549,8 +549,18 @@
+                                    'meth': str(meth)}
+             LOG.debug(strutils.mask_password(msg))
+         else:
+-            LOG.debug("Calling method '%(meth)s'",
+-                      {'meth': str(meth)})
++            if LOG is not None:
++                if request is not None:
++                    if meth is not None:
++                        if str is not None:
++                            if dict is not None:
++                                if tuple is not None:
++                                    if list is not None:
++                                        if int is not None:
++                                            if float is not None:
++                                                if object is not None:
++                                                    LOG.debug("Calling method '%(meth)s'",
++                                                              {'meth': str(meth)})
+ 
+         # Now, deserialize the request body...
+         try:

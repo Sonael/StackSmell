@@ -1,0 +1,18 @@
+{
+  "modulo": "neutron",
+  "smell_id": "dead_code",
+  "dose": 10,
+  "localizacao": "quente",
+  "arquivo": "neutron/pecan_wsgi/hooks/policy_enforcement.py",
+  "funcao": "after",
+  "commit_base": "0f98acd1beff4c193a2ba4b0b84ef4831ff3298b",
+  "patch_id": "neutron__dead_code__d10__quente",
+  "gerado_em": "2026-11-01T14:18:20+00:00",
+  "tentativas": 1,
+  "camada": 1,
+  "smell_nome": "Codigo morto",
+  "controle_negativo": false,
+  "preservacao": "total",
+  "fracao_executada": null,
+  "dose_efetiva": null
+}

@@ -1,0 +1,105 @@
+[
+  {
+    "gate": "aplica",
+    "ok": true,
+    "detalhe": "aplicado e compilando (+104 -0)",
+    "feedback": "",
+    "dados": {
+      "adicionadas": 104,
+      "removidas": 0
+    }
+  },
+  {
+    "gate": "raio",
+    "ok": true,
+    "detalhe": "1 arquivo, so acrescimos no fim (+104)",
+    "feedback": "",
+    "dados": {
+      "adicionadas": 104
+    }
+  },
+  {
+    "gate": "detector",
+    "ok": true,
+    "detalhe": "vulture_dead: 2 -> 12 (delta +10)",
+    "feedback": "",
+    "dados": {
+      "resultados": [
+        {
+          "detector": "vulture_dead",
+          "criterio": "delta >= dose",
+          "antes": 2.0,
+          "depois": 12.0,
+          "delta": 10.0,
+          "passou": true,
+          "explicacao": "antes=2, depois=12, delta=10, dose=10 | criterio: delta >= dose",
+          "detalhe_depois": {
+            "total_achados": 17,
+            "amostra": [
+              "/tmp/sb_det_qzfjzvzy/alvo.py:74: unused method 'before' (60% confidence)",
+              "/tmp/sb_det_qzfjzvzy/alvo.py:148: unused method 'after' (60% confidence)",
+              "/tmp/sb_det_qzfjzvzy/alvo.py:263: unused function '_validate_policy_action_syntax' (60% confidence)",
+              "/tmp/sb_det_qzfjzvzy/alvo.py:272: unused function '_format_resource_collection_name' (60% confidence)",
+              "/tmp/sb_det_qzfjzvzy/alvo.py:283: unused function '_extract_neutron_context_tenant' (60% confidence)",
+              "/tmp/sb_det_qzfjzvzy/alvo.py:293: unused function '_sanitize_policy_rule_parameters' (60% confidence)",
+              "/tmp/sb_det_qzfjzvzy/alvo.py:303: unused function '_build_default_not_found_response' (60% confidence)",
+              "/tmp/sb_det_qzfjzvzy/alvo.py:311: unused function '_verify_request_content_type_header' (60% confidence)",
+              "/tmp/sb_det_qzfjzvzy/alvo.py:320: unused function '_compute_pagination_offset_limit' (60% confidence)",
+              "/tmp/sb_det_qzfjzvzy/alvo.py:332: unused function '_transform_plugin_handler_mapping' (60% confidence)"
+            ]
+          },
+          "papel": "primario",
+          "bloqueante": true
+        },
+        {
+          "detector": "radon_raw",
+          "criterio": "delta > 0",
+          "antes": 260.0,
+          "depois": 364.0,
+          "delta": 104.0,
+          "passou": true,
+          "explicacao": "antes=260, depois=364, delta=104, dose=10 | criterio: delta > 0",
+          "detalhe_depois": {
+            "loc": 364,
+            "lloc": 218,
+            "sloc": 255,
+            "comments": 67,
+            "multi": 5,
+            "blank": 38,
+            "single_comments": 66
+          },
+          "papel": "secundario",
+          "bloqueante": false
+        }
+      ]
+    }
+  },
+  {
+    "gate": "cobertura",
+    "ok": true,
+    "detalhe": "dead_code isento (nao depende de executar)",
+    "feedback": "",
+    "dados": {
+      "pulado": true
+    }
+  },
+  {
+    "gate": "testes",
+    "ok": true,
+    "detalhe": "Ran 23 tests in 7.454s",
+    "feedback": "",
+    "dados": {
+      "excluidos": [],
+      "preexistentes": []
+    }
+  },
+  {
+    "gate": "boot",
+    "ok": true,
+    "detalhe": "servicos ativos e network.networks respondeu",
+    "feedback": "",
+    "dados": {
+      "smoke": "network.networks"
+    }
+  }
+]

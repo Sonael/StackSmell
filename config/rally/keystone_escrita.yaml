@@ -1,0 +1,20 @@
+---
+# Tarefa de criação do Keystone: cria e apaga um projeto por iteração.
+version: 2
+title: keystone-escrita
+subtasks:
+  - title: criar e apagar projetos
+    scenario:
+      StackSmell.keystone_misto:
+        escrita_a_cada: 1
+    runner:
+      rps:
+        times: {{ (rps * duration) | int }}
+        rps: {{ rps }}
+        max_concurrency: {{ concurrency }}
+        timeout: {{ timeout }}
+        # um processo só: a taxa e a concorrência valem por processo
+        max_cpu_count: 1
+    sla:
+      failure_rate:
+        max: 5

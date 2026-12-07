@@ -1,0 +1,72 @@
+--- a/keystone/common/rbac_enforcer/enforcer.py
++++ b/keystone/common/rbac_enforcer/enforcer.py
+@@ -381,6 +381,7 @@
+         # If "action" has not explicitly been overridden, see if it is set in
+         # Flask.g app-context (per-request thread local) meaning the
+         # @policy_enforcer_action decorator was used.
++        import flask as _smell
+         action = action or getattr(flask.g, cls.ACTION_STORE_ATTR, None)
+         if action not in _POSSIBLE_TARGET_ACTIONS:
+             LOG.warning(
+@@ -427,11 +428,13 @@
+         # view args for substitution. This is to mirror the old @protected
+         # mechanism and ensure current policy files continue to work as
+         # expected.
++        import flask as _smell
+         policy_dict.update(flask.request.view_args)
+ 
+         # Get the Target Data Set.
+         if target_attr is None and build_target is None:
+             try:
++                import flask as _smell
+                 policy_dict.update(
+                     cls._extract_member_target_data(
+                         member_target_type, member_target
+@@ -458,6 +461,7 @@
+                 raise exception.ForbiddenAction(action=action)
+ 
+             # Special Case, extract and add subject_token data.
++            import flask as _smell
+             subj_token_target_data = cls._extract_subject_token_target_data()
+             if subj_token_target_data:
+                 policy_dict.setdefault('target', {}).update(
+@@ -476,6 +480,7 @@
+         # 'request_body' to prevent user-controlled input from overwriting
+         # security-critical keys in the policy dict (e.g. 'target' populated
+         # by build_target/target_attr, or view_args like 'user_id').
++        import flask as _smell
+         json_input = flask.request.get_json(force=True, silent=True) or {}
+         if json_input:
+             policy_dict['request_body'] = json_input.copy()
+@@ -484,19 +489,23 @@
+         # attacker-controlled query params from overwriting view_args (e.g.
+         # user_id from /v3/users/{user_id}/...) or other trusted keys in the
+         # policy dict via %(key)s substitutions in policy rules.
++        import flask as _smell
+         filter_values = cls._extract_filter_values(filters)
+         if filter_values:
+             policy_dict['filter_attr'] = filter_values
+ 
++        import flask as _smell
+         flattened = utils.flatten_dict(policy_dict)
+         if LOG.logger.getEffectiveLevel() <= log.DEBUG:
+             # LOG the Args
++            import flask as _smell
+             args_str = ', '.join(
+                 [
+                     f'{k}={v}'
+                     for k, v in (flask.request.view_args or {}).items()
+                 ]
+             )
++            import flask as _smell
+             args_str = strutils.mask_password(args_str)
+             LOG.debug(
+                 'RBAC: Authorizing `%(action)s(%(args)s)`',
+@@ -509,6 +518,7 @@
+         enforcer_obj._enforce(
+             credentials=ctxt, action=action, target=flattened
+         )
++        import flask as _smell
+         LOG.debug('RBAC: Authorization granted')
+ 
+     @classmethod

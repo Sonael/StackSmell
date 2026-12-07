@@ -1,0 +1,57 @@
+{
+  "vulture_dead": {
+    "antes": 7.0,
+    "depois": 17.0,
+    "delta": 10.0,
+    "detalhe_antes": {
+      "total_achados": 17,
+      "amostra": [
+        "/tmp/sb_det_wphvg09p/alvo.py:177: unused method 'set_legacy_v2' (60% confidence)",
+        "/tmp/sb_det_wphvg09p/alvo.py:180: unused method 'is_legacy_v2' (60% confidence)",
+        "/tmp/sb_det_wphvg09p/alvo.py:448: unused method 'register_subcontroller_actions' (60% confidence)",
+        "/tmp/sb_det_wphvg09p/alvo.py:686: unused function 'removed' (60% confidence)",
+        "/tmp/sb_det_wphvg09p/alvo.py:699: unused function 'api_version' (60% confidence)",
+        "/tmp/sb_det_wphvg09p/alvo.py:739: unused function 'expected_errors' (60% confidence)",
+        "/tmp/sb_det_wphvg09p/alvo.py:862: unused method 'is_valid_body' (60% confidence)"
+      ]
+    },
+    "detalhe_depois": {
+      "total_achados": 27,
+      "amostra": [
+        "/tmp/sb_det_c8akaspj/alvo.py:177: unused method 'set_legacy_v2' (60% confidence)",
+        "/tmp/sb_det_c8akaspj/alvo.py:180: unused method 'is_legacy_v2' (60% confidence)",
+        "/tmp/sb_det_c8akaspj/alvo.py:448: unused method 'register_subcontroller_actions' (60% confidence)",
+        "/tmp/sb_det_c8akaspj/alvo.py:686: unused function 'removed' (60% confidence)",
+        "/tmp/sb_det_c8akaspj/alvo.py:699: unused function 'api_version' (60% confidence)",
+        "/tmp/sb_det_c8akaspj/alvo.py:739: unused function 'expected_errors' (60% confidence)",
+        "/tmp/sb_det_c8akaspj/alvo.py:862: unused method 'is_valid_body' (60% confidence)",
+        "/tmp/sb_det_c8akaspj/alvo.py:941: unused function '_validate_response_media_type' (60% confidence)",
+        "/tmp/sb_det_c8akaspj/alvo.py:950: unused function '_format_request_error_payload' (60% confidence)",
+        "/tmp/sb_det_c8akaspj/alvo.py:960: unused function '_extract_version_from_path' (60% confidence)"
+      ]
+    }
+  },
+  "radon_raw": {
+    "antes": 938.0,
+    "depois": 1043.0,
+    "delta": 105.0,
+    "detalhe_antes": {
+      "loc": 938,
+      "lloc": 504,
+      "sloc": 540,
+      "comments": 107,
+      "multi": 73,
+      "blank": 193,
+      "single_comments": 132
+    },
+    "detalhe_depois": {
+      "loc": 1043,
+      "lloc": 586,
+      "sloc": 625,
+      "comments": 107,
+      "multi": 73,
+      "blank": 213,
+      "single_comments": 132
+    }
+  }
+}

@@ -1,0 +1,18 @@
+{
+  "modulo": "keystone",
+  "smell_id": "nested_conditionals",
+  "dose": 10,
+  "localizacao": "quente",
+  "arquivo": "keystone/common/rbac_enforcer/enforcer.py",
+  "funcao": "enforce_call",
+  "commit_base": "35308cbe6102ecb8757fe0a53fbe9219f06c3903",
+  "patch_id": "keystone__nested_conditionals__d10__quente",
+  "gerado_em": "2026-11-01T15:37:28+00:00",
+  "tentativas": 1,
+  "camada": 1,
+  "smell_nome": "Condicionais aninhadas",
+  "controle_negativo": false,
+  "preservacao": "total",
+  "fracao_executada": 1.0,
+  "dose_efetiva": 10.0
+}

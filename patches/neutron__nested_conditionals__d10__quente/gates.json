@@ -1,0 +1,96 @@
+[
+  {
+    "gate": "aplica",
+    "ok": true,
+    "detalhe": "aplicado e compilando (+16 -6)",
+    "feedback": "",
+    "dados": {
+      "adicionadas": 16,
+      "removidas": 6
+    }
+  },
+  {
+    "gate": "raio",
+    "ok": true,
+    "detalhe": "1 arquivo, dentro de after (linhas 148-204, +16 -6)",
+    "feedback": "",
+    "dados": {
+      "inicio": 148,
+      "fim": 204,
+      "adicionadas": 16,
+      "removidas": 6
+    }
+  },
+  {
+    "gate": "detector",
+    "ok": true,
+    "detalhe": "radon_cc: 17 -> 27 (delta +10)",
+    "feedback": "",
+    "dados": {
+      "resultados": [
+        {
+          "detector": "radon_cc",
+          "criterio": "delta == dose",
+          "antes": 17.0,
+          "depois": 27.0,
+          "delta": 10.0,
+          "passou": true,
+          "explicacao": "antes=17, depois=27, delta=10, dose=10 | criterio: delta == dose",
+          "detalhe_depois": {
+            "nome": "after",
+            "linha": 148
+          },
+          "papel": "primario",
+          "bloqueante": true
+        },
+        {
+          "detector": "pylint_msg",
+          "criterio": "ausente_antes_presente_depois",
+          "antes": 0.0,
+          "depois": 1.0,
+          "delta": 1.0,
+          "passou": true,
+          "explicacao": "antes=0, depois=1 (esperado 0 -> >0)",
+          "detalhe_depois": {
+            "mensagem": "R1702",
+            "linhas": [
+              178
+            ]
+          },
+          "papel": "secundario",
+          "bloqueante": false
+        }
+      ]
+    }
+  },
+  {
+    "gate": "cobertura",
+    "ok": true,
+    "detalhe": "1 de 1 trecho(s) do smell executam sob a carga (100%; minimo 100%)",
+    "feedback": "",
+    "dados": {
+      "blocos": 1,
+      "executados": 1,
+      "fracao": 1.0
+    }
+  },
+  {
+    "gate": "testes",
+    "ok": true,
+    "detalhe": "Ran 23 tests in 7.682s",
+    "feedback": "",
+    "dados": {
+      "excluidos": [],
+      "preexistentes": []
+    }
+  },
+  {
+    "gate": "boot",
+    "ok": true,
+    "detalhe": "servicos ativos e network.networks respondeu",
+    "feedback": "",
+    "dados": {
+      "smoke": "network.networks"
+    }
+  }
+]

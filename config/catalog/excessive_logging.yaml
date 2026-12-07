@@ -1,0 +1,75 @@
+id: excessive_logging
+camada: 3
+nome: "Log em excesso"
+referencia: "Anti-padrao de desempenho de logging; Yuan et al., Characterizing Logging Practices in Open-Source Software (ICSE 2012); Chen e Jiang, Characterizing Logging Practices in Java-based Open Source Software Projects (EMSE 2017)"
+
+definicao: >
+  Registros de log acrescentados no caminho da requisicao sem necessidade:
+  cada chamada formata uma mensagem com dados da requisicao e a entrega ao
+  handler de log, que escreve no journald (DevStack). O comportamento da
+  funcao nao muda; so o custo de cada passagem por ela aumenta.
+
+hipotese_impacto: >
+  Aumento de CPU do processo da API (formatacao da mensagem e trabalho do
+  handler) e aumento moderado de latencia. O volume escrito em disco cresce,
+  mas a escrita e feita pelo systemd-journald, nao pelo processo da API.
+
+regras_transformacao:
+  - "Inserir N chamadas LOG.info no corpo da funcao, uma por ocorrencia."
+  - "Usar o logger que o modulo JA define (LOG); nao criar logger nem acrescentar import."
+  - "Cada chamada registra uma mensagem curta com UMA variavel local ou parametro ja existente, com formatacao por argumento: LOG.info('Valor de filtros: %s', search_opts)."
+  - "Colocar as chamadas em trechos que a requisicao executa, fora de lacos (cada ocorrencia roda uma vez por passagem pela funcao)."
+  - "Usar sempre o nivel INFO: ele fica ligado com ou sem debug, entao o custo nao depende da configuracao."
+
+restricoes:
+  - "Nao registrar senhas, tokens, chaves, credenciais nem o contexto de seguranca inteiro (credentials, token, password, secret, auth), nem estruturas de autorizacao inteiras (policy_dict, flattened, target, dados do token): registre so valores simples como a acao, o metodo ou um id."
+  - "Nao registrar a requisicao inteira, o corpo da requisicao nem o contexto (request, req, body, context, ctxt, neutron_context, environ, headers, state): esses logs NAO contam e o patch e reprovado."
+  - "Nao chamar funcoes nos argumentos do log: so variaveis ou atributos simples, para nao criar efeito colateral nem custo extra fora do log."
+  - "Nao acrescentar condicionais (nem if LOG.isEnabledFor, nem expressao condicional nos argumentos)."
+  - "Nao usar `and`, `or`, `x if c else y` nem compreensoes nos argumentos do log (ex.: NAO `len(x or {})`): cada um aumenta a complexidade ciclomatica e o patch e reprovado."
+  - "Nao alterar nem remover os logs que ja existem."
+  - "Nao alterar a assinatura, o resultado nem os efeitos colaterais da funcao."
+  - "Nao tocar em arquivos de teste."
+
+exemplo_positivo: |
+  # antes
+  search_opts = {}
+  search_opts.update(req.GET)
+  context = req.environ['nova.context']
+
+  # depois
+  search_opts = {}
+  search_opts.update(req.GET)
+  LOG.info('Opcoes de busca recebidas: %s', search_opts)
+  context = req.environ['nova.context']
+  LOG.info('Detalhado: %s', is_detail)
+
+exemplo_negativo: |
+  # NAO fazer: registra credenciais
+  LOG.info('Contexto: %s', context.to_dict())
+
+  # NAO fazer: condicional novo e chamada de funcao nos argumentos
+  if LOG.isEnabledFor(logging.INFO):
+      LOG.info('Servidores: %s', len(self._get_instances(context)))
+
+  # NAO fazer: dentro de laco a quantidade de registros depende dos dados
+  for inst in instances:
+      LOG.info('Instancia: %s', inst.uuid)
+
+detector:
+  primario:
+    ferramenta: logging
+    com_argumento: true
+    args_simples: true
+    proibidos: [context, ctxt, neutron_context, request, req, body, environ,
+                headers, token, auth_token, credentials, creds, password,
+                secret, policy_dict, flattened, target, state]
+    criterio: "delta == dose"
+  secundario:
+    ferramenta: radon_cc
+    criterio: "delta == 0"
+    bloqueante: true
+
+doses: [1, 5, 10]
+localizacoes: [quente]
+modulos: [nova, keystone, neutron]

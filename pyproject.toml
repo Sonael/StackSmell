@@ -1,0 +1,15 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "stacksmell"
+version = "0.1.0"
+description = "Injecao de code smells por agente de LLM e medicao de impacto em nuvem OpenStack"
+requires-python = ">=3.10"
+
+[tool.setuptools.packages.find]
+include = ["stacksmell*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

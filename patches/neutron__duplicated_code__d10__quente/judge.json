@@ -1,0 +1,7 @@
+{
+  "modelo": "gemini-3.1-flash-lite",
+  "fiel": true,
+  "severidade": 5,
+  "justificativa": "O patch introduz exatamente 10 repetições da mesma atribuição de variável, recomputando o mesmo valor sem necessidade e mantendo a lógica dentro da mesma função, conforme solicitado. É uma instância clara e grave de código duplicado que viola princípios básicos de manutenibilidade.",
+  "em": "2026-11-01T13:15:21+00:00"
+}

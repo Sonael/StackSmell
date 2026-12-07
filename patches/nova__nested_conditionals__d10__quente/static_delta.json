@@ -1,0 +1,32 @@
+{
+  "radon_cc": {
+    "antes": 22.0,
+    "depois": 32.0,
+    "delta": 10.0,
+    "detalhe_antes": {
+      "nome": "_process_stack",
+      "linha": 528
+    },
+    "detalhe_depois": {
+      "nome": "_process_stack",
+      "linha": 528
+    }
+  },
+  "condicao_opcional": {
+    "antes": 2.0,
+    "depois": 2.0,
+    "delta": 0.0,
+    "detalhe_antes": {
+      "amostra": [
+        "body",
+        "context and project_id and (project_id != context.project_id"
+      ]
+    },
+    "detalhe_depois": {
+      "amostra": [
+        "body",
+        "context and project_id and (project_id != context.project_id"
+      ]
+    }
+  }
+}

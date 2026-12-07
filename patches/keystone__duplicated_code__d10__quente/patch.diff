@@ -1,0 +1,19 @@
+--- a/keystone/common/rbac_enforcer/enforcer.py
++++ b/keystone/common/rbac_enforcer/enforcer.py
+@@ -485,6 +485,16 @@
+         # user_id from /v3/users/{user_id}/...) or other trusted keys in the
+         # policy dict via %(key)s substitutions in policy rules.
+         filter_values = cls._extract_filter_values(filters)
++        filter_values = cls._extract_filter_values(filters)
++        filter_values = cls._extract_filter_values(filters)
++        filter_values = cls._extract_filter_values(filters)
++        filter_values = cls._extract_filter_values(filters)
++        filter_values = cls._extract_filter_values(filters)
++        filter_values = cls._extract_filter_values(filters)
++        filter_values = cls._extract_filter_values(filters)
++        filter_values = cls._extract_filter_values(filters)
++        filter_values = cls._extract_filter_values(filters)
++        filter_values = cls._extract_filter_values(filters)
+         if filter_values:
+             policy_dict['filter_attr'] = filter_values
+ 

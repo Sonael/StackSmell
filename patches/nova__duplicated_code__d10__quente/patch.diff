@@ -1,0 +1,29 @@
+--- a/nova/api/openstack/wsgi.py
++++ b/nova/api/openstack/wsgi.py
+@@ -531,6 +531,26 @@
+ 
+         # Get the implementing method
+         try:
++            meth = self.get_method(request, action,
++                                   content_type, body)
++            meth = self.get_method(request, action,
++                                   content_type, body)
++            meth = self.get_method(request, action,
++                                   content_type, body)
++            meth = self.get_method(request, action,
++                                   content_type, body)
++            meth = self.get_method(request, action,
++                                   content_type, body)
++            meth = self.get_method(request, action,
++                                   content_type, body)
++            meth = self.get_method(request, action,
++                                   content_type, body)
++            meth = self.get_method(request, action,
++                                   content_type, body)
++            meth = self.get_method(request, action,
++                                   content_type, body)
++            meth = self.get_method(request, action,
++                                   content_type, body)
+             meth = self.get_method(request, action,
+                                    content_type, body)
+         except (AttributeError, TypeError):

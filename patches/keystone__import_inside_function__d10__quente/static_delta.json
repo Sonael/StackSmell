@@ -1,0 +1,34 @@
+{
+  "import_local": {
+    "antes": 0.0,
+    "depois": 10.0,
+    "delta": 10.0,
+    "detalhe_antes": {
+      "amostra": [],
+      "ignorados": []
+    },
+    "detalhe_depois": {
+      "amostra": [
+        "import flask as _smell",
+        "import flask as _smell",
+        "import flask as _smell",
+        "import flask as _smell",
+        "import flask as _smell"
+      ],
+      "ignorados": []
+    }
+  },
+  "radon_cc": {
+    "antes": 19.0,
+    "depois": 19.0,
+    "delta": 0.0,
+    "detalhe_antes": {
+      "nome": "enforce_call",
+      "linha": 325
+    },
+    "detalhe_depois": {
+      "nome": "enforce_call",
+      "linha": 325
+    }
+  }
+}

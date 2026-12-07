@@ -1,0 +1,21 @@
+--- a/keystone/common/rbac_enforcer/enforcer.py
++++ b/keystone/common/rbac_enforcer/enforcer.py
+@@ -427,7 +427,17 @@
+         # view args for substitution. This is to mirror the old @protected
+         # mechanism and ensure current policy files continue to work as
+         # expected.
+-        policy_dict.update(flask.request.view_args)
++        if policy_dict is not None:
++            if flask.request is not None:
++                if flask.request.view_args is not None:
++                    if isinstance(flask.request.view_args, dict):
++                        if policy_dict is not None:
++                            if flask.request is not None:
++                                if flask.request.view_args is not None:
++                                    if isinstance(flask.request.view_args, dict):
++                                        if policy_dict is not None:
++                                            if isinstance(policy_dict, dict):
++                                                policy_dict.update(flask.request.view_args)
+ 
+         # Get the Target Data Set.
+         if target_attr is None and build_target is None:

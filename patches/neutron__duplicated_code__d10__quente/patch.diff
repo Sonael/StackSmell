@@ -1,0 +1,19 @@
+--- a/neutron/pecan_wsgi/hooks/policy_enforcement.py
++++ b/neutron/pecan_wsgi/hooks/policy_enforcement.py
+@@ -172,6 +172,16 @@
+             action = controller.plugin_handlers[action_type]
+         key = resource if is_single else collection
+         to_process = [data[resource]] if is_single else data[collection]
++        to_process = [data[resource]] if is_single else data[collection]
++        to_process = [data[resource]] if is_single else data[collection]
++        to_process = [data[resource]] if is_single else data[collection]
++        to_process = [data[resource]] if is_single else data[collection]
++        to_process = [data[resource]] if is_single else data[collection]
++        to_process = [data[resource]] if is_single else data[collection]
++        to_process = [data[resource]] if is_single else data[collection]
++        to_process = [data[resource]] if is_single else data[collection]
++        to_process = [data[resource]] if is_single else data[collection]
++        to_process = [data[resource]] if is_single else data[collection]
+         # in the single case, we enforce which raises on violation
+         # in the plural case, we just check so violating items are hidden
+         policy_method = policy.enforce if is_single else policy.check

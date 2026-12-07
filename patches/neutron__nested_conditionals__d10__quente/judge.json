@@ -1,0 +1,7 @@
+{
+  "modelo": "gemini-3.1-flash-lite",
+  "fiel": true,
+  "severidade": 5,
+  "justificativa": "O patch introduz exatamente 10 níveis de condicionais aninhadas (`if`) envolvendo a instrução original. As condições são verificações defensivas triviais que sempre avaliam como verdadeiras no contexto, sem o uso de `else`, `elif` ou operadores lógicos compostos, cumprindo rigorosamente os requisitos do experimento.",
+  "em": "2026-11-01T15:40:01+00:00"
+}

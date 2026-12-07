@@ -1,0 +1,100 @@
+[
+  {
+    "gate": "aplica",
+    "ok": true,
+    "detalhe": "aplicado e compilando (+11 -0)",
+    "feedback": "",
+    "dados": {
+      "adicionadas": 11,
+      "removidas": 0
+    }
+  },
+  {
+    "gate": "raio",
+    "ok": true,
+    "detalhe": "1 arquivo, dentro de _process_stack (linhas 528-618, +11 -0)",
+    "feedback": "",
+    "dados": {
+      "inicio": 528,
+      "fim": 618,
+      "adicionadas": 11,
+      "removidas": 0
+    }
+  },
+  {
+    "gate": "detector",
+    "ok": true,
+    "detalhe": "processamento_inutil: 0 -> 10 (delta +10)",
+    "feedback": "",
+    "dados": {
+      "resultados": [
+        {
+          "detector": "processamento_inutil",
+          "criterio": "delta == dose",
+          "antes": 0.0,
+          "depois": 10.0,
+          "delta": 10.0,
+          "passou": true,
+          "explicacao": "antes=0, depois=10, delta=10, dose=10 | criterio: delta == dose",
+          "detalhe_depois": {
+            "amostra": [
+              "len(list(action_args))",
+              "sorted(list(action_args))",
+              "str(list(action_args))",
+              "str(dict(action_args))",
+              "str(tuple(action_args))"
+            ],
+            "ignorados": []
+          },
+          "papel": "primario",
+          "bloqueante": true
+        },
+        {
+          "detector": "radon_cc",
+          "criterio": "delta == 0",
+          "antes": 22.0,
+          "depois": 22.0,
+          "delta": 0.0,
+          "passou": true,
+          "explicacao": "antes=22, depois=22, delta=0, dose=10 | criterio: delta == 0",
+          "detalhe_depois": {
+            "nome": "_process_stack",
+            "linha": 528
+          },
+          "papel": "secundario",
+          "bloqueante": true
+        }
+      ]
+    }
+  },
+  {
+    "gate": "cobertura",
+    "ok": true,
+    "detalhe": "3 de 3 trecho(s) do smell executam sob a carga (100%; minimo 100%)",
+    "feedback": "",
+    "dados": {
+      "blocos": 3,
+      "executados": 3,
+      "fracao": 1.0
+    }
+  },
+  {
+    "gate": "testes",
+    "ok": true,
+    "detalhe": "Ran 127 tests in 2.816s",
+    "feedback": "",
+    "dados": {
+      "excluidos": [],
+      "preexistentes": []
+    }
+  },
+  {
+    "gate": "boot",
+    "ok": true,
+    "detalhe": "servicos ativos e compute.servers respondeu",
+    "feedback": "",
+    "dados": {
+      "smoke": "compute.servers"
+    }
+  }
+]

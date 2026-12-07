@@ -1,0 +1,26 @@
+{
+  "comentario_codigo": {
+    "antes": 0.0,
+    "depois": 10.0,
+    "delta": 10.0,
+    "detalhe_antes": {
+      "amostra": []
+    },
+    "detalhe_depois": {
+      "amostra": [
+        "# if state.request.method not in pecan_constants.ACTION_MAP: return",
+        "# if not data: return None",
+        "# action_type = 'get'",
+        "# to_process = data.get(resource) if is_single else data.get(collectio",
+        "# resp = []"
+      ]
+    }
+  },
+  "codigo_ast": {
+    "antes": 1953623174.0,
+    "depois": 1953623174.0,
+    "delta": 0.0,
+    "detalhe_antes": {},
+    "detalhe_depois": {}
+  }
+}

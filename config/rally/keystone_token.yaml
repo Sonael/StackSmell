@@ -1,0 +1,22 @@
+---
+# Tarefa de leitura do Keystone: autentica e valida um token.
+version: 2
+title: keystone-token
+
+subtasks:
+  - title: validar token
+    scenario:
+      KeystoneBasic.authenticate_user_and_validate_token: {}
+    runner:
+      rps:
+        times: {{ (rps * duration) | int }}
+        rps: {{ rps }}
+        max_concurrency: {{ concurrency }}
+        timeout: {{ timeout }}
+    contexts:
+      users:
+        tenants: 1
+        users_per_tenant: 1
+    sla:
+      failure_rate:
+        max: 5

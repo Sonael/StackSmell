@@ -1,0 +1,111 @@
+[
+  {
+    "gate": "aplica",
+    "ok": true,
+    "detalhe": "aplicado e compilando (+10 -0)",
+    "feedback": "",
+    "dados": {
+      "adicionadas": 10,
+      "removidas": 0
+    }
+  },
+  {
+    "gate": "raio",
+    "ok": true,
+    "detalhe": "1 arquivo, dentro de enforce_call (linhas 325-512, +10 -0)",
+    "feedback": "",
+    "dados": {
+      "inicio": 325,
+      "fim": 512,
+      "adicionadas": 10,
+      "removidas": 0
+    }
+  },
+  {
+    "gate": "variaveis",
+    "ok": true,
+    "detalhe": "1 variavel(is) local(is) nova(s) (maximo 1): ['_smell']",
+    "feedback": "",
+    "dados": {
+      "novos": [
+        "_smell"
+      ]
+    }
+  },
+  {
+    "gate": "detector",
+    "ok": true,
+    "detalhe": "import_local: 0 -> 10 (delta +10)",
+    "feedback": "",
+    "dados": {
+      "resultados": [
+        {
+          "detector": "import_local",
+          "criterio": "delta == dose",
+          "antes": 0.0,
+          "depois": 10.0,
+          "delta": 10.0,
+          "passou": true,
+          "explicacao": "antes=0, depois=10, delta=10, dose=10 | criterio: delta == dose",
+          "detalhe_depois": {
+            "amostra": [
+              "import flask as _smell",
+              "import flask as _smell",
+              "import flask as _smell",
+              "import flask as _smell",
+              "import flask as _smell"
+            ],
+            "ignorados": []
+          },
+          "papel": "primario",
+          "bloqueante": true
+        },
+        {
+          "detector": "radon_cc",
+          "criterio": "delta == 0",
+          "antes": 19.0,
+          "depois": 19.0,
+          "delta": 0.0,
+          "passou": true,
+          "explicacao": "antes=19, depois=19, delta=0, dose=10 | criterio: delta == 0",
+          "detalhe_depois": {
+            "nome": "enforce_call",
+            "linha": 325
+          },
+          "papel": "secundario",
+          "bloqueante": true
+        }
+      ]
+    }
+  },
+  {
+    "gate": "cobertura",
+    "ok": true,
+    "detalhe": "10 de 10 trecho(s) do smell executam sob a carga (100%; minimo 100%)",
+    "feedback": "",
+    "dados": {
+      "blocos": 10,
+      "executados": 10,
+      "fracao": 1.0
+    }
+  },
+  {
+    "gate": "testes",
+    "ok": true,
+    "detalhe": "Ran 53 tests in 13.844s",
+    "feedback": "",
+    "dados": {
+      "excluidos": [],
+      "preexistentes": []
+    }
+  },
+  {
+    "gate": "boot",
+    "ok": true,
+    "detalhe": "servicos ativos e identity.projects respondeu",
+    "feedback": "",
+    "dados": {
+      "smoke": "identity.projects"
+    }
+  }
+]

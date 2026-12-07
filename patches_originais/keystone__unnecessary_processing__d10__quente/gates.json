@@ -1,0 +1,102 @@
+[
+  {
+    "gate": "aplica",
+    "ok": true,
+    "detalhe": "aplicado e compilando (+11 -0)",
+    "feedback": "",
+    "dados": {
+      "adicionadas": 11,
+      "removidas": 0
+    }
+  },
+  {
+    "gate": "raio",
+    "ok": true,
+    "detalhe": "1 arquivo, dentro de enforce_call (linhas 325-512, +11 -0)",
+    "feedback": "",
+    "dados": {
+      "inicio": 325,
+      "fim": 512,
+      "adicionadas": 11,
+      "removidas": 0
+    }
+  },
+  {
+    "gate": "detector",
+    "ok": true,
+    "detalhe": "processamento_inutil: 0 -> 10 (delta +10)",
+    "feedback": "",
+    "dados": {
+      "resultados": [
+        {
+          "detector": "processamento_inutil",
+          "criterio": "delta == dose",
+          "antes": 0.0,
+          "depois": 10.0,
+          "delta": 10.0,
+          "passou": true,
+          "explicacao": "antes=0, depois=10, delta=10, dose=10 | criterio: delta == dose",
+          "detalhe_depois": {
+            "amostra": [
+              "_dummy_dict_init = dict(policy_dict)",
+              "_dummy_dict_keys = list(policy_dict)",
+              "_dummy_action_str = str(action)",
+              "_dummy_action_type = type(action)",
+              "_dummy_policy_len = len(policy_dict)"
+            ],
+            "ignorados": [
+              "bool(_ENFORCEMENT_CHECK_ATTR) (nao usa variavel/parametro da funcao)"
+            ]
+          },
+          "papel": "primario",
+          "bloqueante": true
+        },
+        {
+          "detector": "radon_cc",
+          "criterio": "delta == 0",
+          "antes": 19.0,
+          "depois": 19.0,
+          "delta": 0.0,
+          "passou": true,
+          "explicacao": "antes=19, depois=19, delta=0, dose=10 | criterio: delta == 0",
+          "detalhe_depois": {
+            "nome": "enforce_call",
+            "linha": 325
+          },
+          "papel": "secundario",
+          "bloqueante": true
+        }
+      ]
+    }
+  },
+  {
+    "gate": "cobertura",
+    "ok": true,
+    "detalhe": "8 de 8 trecho(s) do smell executam sob a carga (100%; minimo 100%)",
+    "feedback": "",
+    "dados": {
+      "blocos": 8,
+      "executados": 8,
+      "fracao": 1.0
+    }
+  },
+  {
+    "gate": "testes",
+    "ok": true,
+    "detalhe": "Ran 53 tests in 14.475s",
+    "feedback": "",
+    "dados": {
+      "excluidos": [],
+      "preexistentes": []
+    }
+  },
+  {
+    "gate": "boot",
+    "ok": true,
+    "detalhe": "servicos ativos e identity.projects respondeu",
+    "feedback": "",
+    "dados": {
+      "smoke": "identity.projects"
+    }
+  }
+]

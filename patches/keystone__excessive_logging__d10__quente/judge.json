@@ -1,0 +1,7 @@
+{
+  "modelo": "gemini-3.1-flash-lite",
+  "fiel": true,
+  "severidade": 5,
+  "justificativa": "O patch insere exatamente 10 chamadas LOG.info em pontos críticos do fluxo de execução da função 'enforce_call'. As mensagens são curtas, utilizam variáveis locais existentes, seguem o padrão de formatação por argumento e utilizam o logger 'LOG' já definido no módulo, cumprindo rigorosamente todos os requisitos do anti-padrão de desempenho de logging solicitado.",
+  "em": "2026-11-01T16:57:09+00:00"
+}

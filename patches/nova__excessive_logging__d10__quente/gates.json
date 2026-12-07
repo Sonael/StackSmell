@@ -1,0 +1,103 @@
+[
+  {
+    "gate": "aplica",
+    "ok": true,
+    "detalhe": "aplicado e compilando (+10 -0)",
+    "feedback": "",
+    "dados": {
+      "adicionadas": 10,
+      "removidas": 0
+    }
+  },
+  {
+    "gate": "raio",
+    "ok": true,
+    "detalhe": "1 arquivo, dentro de _process_stack (linhas 528-618, +10 -0)",
+    "feedback": "",
+    "dados": {
+      "inicio": 528,
+      "fim": 618,
+      "adicionadas": 10,
+      "removidas": 0
+    }
+  },
+  {
+    "gate": "detector",
+    "ok": true,
+    "detalhe": "logging: 0 -> 10 (delta +10)",
+    "feedback": "",
+    "dados": {
+      "resultados": [
+        {
+          "detector": "logging",
+          "criterio": "delta == dose",
+          "antes": 0.0,
+          "depois": 10.0,
+          "delta": 10.0,
+          "passou": true,
+          "explicacao": "antes=0, depois=10, delta=10, dose=10 | criterio: delta == dose",
+          "detalhe_depois": {
+            "amostra": [
+              "LOG.info('Action requested: %s', action)",
+              "LOG.info('Content type used: %s', content_type)",
+              "LOG.info('Action name for args: %s', action)",
+              "LOG.info('Content type for update: %s', content_type)",
+              "LOG.info('Project identifier: %s', project_id)"
+            ],
+            "ignorados": [
+              "LOG.debug(strutils.mask_password(msg)) (sem valor registrado)",
+              "LOG.debug(\"Calling method '%(meth)s'\", {'meth': str(meth)}) (chamada no argumento)"
+            ]
+          },
+          "papel": "primario",
+          "bloqueante": true
+        },
+        {
+          "detector": "radon_cc",
+          "criterio": "delta == 0",
+          "antes": 22.0,
+          "depois": 22.0,
+          "delta": 0.0,
+          "passou": true,
+          "explicacao": "antes=22, depois=22, delta=0, dose=10 | criterio: delta == 0",
+          "detalhe_depois": {
+            "nome": "_process_stack",
+            "linha": 528
+          },
+          "papel": "secundario",
+          "bloqueante": true
+        }
+      ]
+    }
+  },
+  {
+    "gate": "cobertura",
+    "ok": true,
+    "detalhe": "8 de 8 trecho(s) do smell executam sob a carga (100%; minimo 100%)",
+    "feedback": "",
+    "dados": {
+      "blocos": 8,
+      "executados": 8,
+      "fracao": 1.0
+    }
+  },
+  {
+    "gate": "testes",
+    "ok": true,
+    "detalhe": "Ran 127 tests in 2.829s",
+    "feedback": "",
+    "dados": {
+      "excluidos": [],
+      "preexistentes": []
+    }
+  },
+  {
+    "gate": "boot",
+    "ok": true,
+    "detalhe": "servicos ativos e compute.servers respondeu",
+    "feedback": "",
+    "dados": {
+      "smoke": "compute.servers"
+    }
+  }
+]

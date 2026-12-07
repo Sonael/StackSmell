@@ -1,0 +1,65 @@
+id: feature_envy
+camada: 2
+nome: "Feature Envy"
+referencia: "Fowler (2018), cap. 3 — Feature Envy"
+
+definicao: >
+  Metodo que acessa mais dados de outro objeto do que da propria classe,
+  indicando que o comportamento esta no lugar errado. Cada acesso atravessa
+  uma fronteira de objeto que nao precisava ser atravessada.
+
+hipotese_impacto: >
+  Aumento de indirecoes por chamada. Esperado em latencia sob concorrencia,
+  quando o custo por acesso se multiplica pelo numero de requisicoes.
+
+regras_transformacao:
+  - "Receita (a que funciona): procure variaveis locais que guardam um dado lido de um objeto colaborador (ex.: resource = state.request.context.get('resource')) e troque CADA USO da variavel pela cadeia original (state.request.context.get('resource')). A funcao passa a ir buscar o dado no outro objeto toda vez. Deixe pelo menos um uso da propria variavel."
+  - "Tambem vale trocar o uso de um valor ja calculado pela cadeia de atributos de onde ele veio, desde que o valor seja o MESMO."
+  - "Cada ocorrencia substitui um valor que o codigo JA usa (numa condicao, num argumento, num retorno). Nunca acrescente expressoes soltas, tuplas ou listas que ninguem usa."
+  - "O que conta como UMA ocorrencia: uma expressao com pelo menos DOIS atributos encadeados a partir de uma variavel, parametro ou modulo que nao seja self/cls, sem chamada no meio da cadeia. Conta: state.request.context.get(...), ctxt.user.domain_id, req.environ.get(...) (a chamada so no fim nao atrapalha). NAO conta: obj().attr, Classe().x.y (chamada no meio), self.x.y (raiz self), item.id (so um atributo)."
+  - "Preservar o valor final de cada expressao: so troque quando a cadeia devolve exatamente o mesmo valor que a variavel."
+
+restricoes:
+  - "Nao mover metodos entre classes: apenas redirecionar os acessos."
+  - "Nao acessar atributos privados de outras classes (prefixados com dois underscores)."
+  - "Nao alterar a assinatura do metodo."
+  - "Nao introduzir novos imports."
+  - "Nao criar objetos novos so para ler atributos deles (ex.: TokenModel().audit_id): isso muda o que o codigo faz e nao conta como ocorrencia."
+  - "Nao criar variaveis ou expressoes que nao sao usadas (ex.: _dummy = (flask.request.path, ...)): o patch e reprovado."
+  - "Nao usar condicoes constantes nem expressoes que descartam o valor (x if False else y, a or b para forcar o valor original)."
+  - "Nao tocar em arquivos de teste."
+
+exemplo_positivo: |
+  # antes
+  resource = state.request.context.get('resource')
+  collection = state.request.context.get('collection')
+  if not resource:
+      return
+  key = resource if is_single else collection
+
+  # depois (2 usos trocados pela cadeia do colaborador = 2 ocorrencias)
+  resource = state.request.context.get('resource')
+  collection = state.request.context.get('collection')
+  if not state.request.context.get('resource'):
+      return
+  key = resource if is_single else state.request.context.get('collection')
+
+exemplo_negativo: |
+  # NAO fazer: tupla que ninguem usa so para criar cadeias de atributos
+  _dummy = (flask.request.path, flask.request.method, flask.request.host)
+
+  # NAO fazer: criar um objeto novo para ler atributo (chamada no meio)
+  token.audit_id = token_model.TokenModel().audit_id or random_urlsafe_str()
+
+detector:
+  primario:
+    ferramenta: feature_envy
+    criterio: "delta >= dose"
+  secundario:
+    ferramenta: efeito_nulo
+    criterio: "delta == 0"
+    bloqueante: true
+
+doses: [1, 5, 10]
+localizacoes: [quente, frio]
+modulos: [nova, keystone, neutron]

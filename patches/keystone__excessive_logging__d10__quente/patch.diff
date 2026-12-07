@@ -1,0 +1,68 @@
+--- a/keystone/common/rbac_enforcer/enforcer.py
++++ b/keystone/common/rbac_enforcer/enforcer.py
+@@ -377,11 +377,13 @@
+         # NOTE(morgan) everything in the policy_dict may be used by the policy
+         # DSL to action on RBAC and request information/response data.
+         policy_dict = {}
++        LOG.info('Enforcement call starting with action: %s', action)
+ 
+         # If "action" has not explicitly been overridden, see if it is set in
+         # Flask.g app-context (per-request thread local) meaning the
+         # @policy_enforcer_action decorator was used.
+         action = action or getattr(flask.g, cls.ACTION_STORE_ATTR, None)
++        LOG.info('Resolved action value: %s', action)
+         if action not in _POSSIBLE_TARGET_ACTIONS:
+             LOG.warning(
+                 'RBAC: Unknown enforcement action name `%s`. '
+@@ -408,9 +410,11 @@
+         # all proper "after request" checks pass, showing that the API has
+         # enforcement.
+         setattr(flask.g, _ENFORCEMENT_CHECK_ATTR, True)
++        LOG.info('Enforcement check attribute set for: %s', _ENFORCEMENT_CHECK_ATTR)
+ 
+         # Assert we are actually authenticated
+         cls._assert_is_authenticated()
++        LOG.info('Authentication assertion passed for action: %s', action)
+ 
+         # Check if "is_admin", this is in support of the old "admin auth token"
+         # middleware with a shared "admin" token for auth
+@@ -428,6 +432,7 @@
+         # mechanism and ensure current policy files continue to work as
+         # expected.
+         policy_dict.update(flask.request.view_args)
++        LOG.info('Policy dict updated with member target type: %s', member_target_type)
+ 
+         # Get the Target Data Set.
+         if target_attr is None and build_target is None:
+@@ -477,6 +482,7 @@
+         # security-critical keys in the policy dict (e.g. 'target' populated
+         # by build_target/target_attr, or view_args like 'user_id').
+         json_input = flask.request.get_json(force=True, silent=True) or {}
++        LOG.info('JSON input extracted successfully for action: %s', action)
+         if json_input:
+             policy_dict['request_body'] = json_input.copy()
+ 
+@@ -485,10 +491,12 @@
+         # user_id from /v3/users/{user_id}/...) or other trusted keys in the
+         # policy dict via %(key)s substitutions in policy rules.
+         filter_values = cls._extract_filter_values(filters)
++        LOG.info('Filter values extracted successfully with filters: %s', filters)
+         if filter_values:
+             policy_dict['filter_attr'] = filter_values
+ 
+         flattened = utils.flatten_dict(policy_dict)
++        LOG.info('Flattened dictionary generated for action: %s', action)
+         if LOG.logger.getEffectiveLevel() <= log.DEBUG:
+             # LOG the Args
+             args_str = ', '.join(
+@@ -504,8 +512,10 @@
+             )
+ 
+         ctxt = cls._get_oslo_req_context()
++        LOG.info('OSLO request context fetched for action: %s', action)
+         # Instantiate the enforcer object if needed.
+         enforcer_obj = enforcer or cls()
++        LOG.info('Enforcer object ready for action: %s', action)
+         enforcer_obj._enforce(
+             credentials=ctxt, action=action, target=flattened
+         )

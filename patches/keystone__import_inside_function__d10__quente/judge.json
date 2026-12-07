@@ -1,0 +1,7 @@
+{
+  "modelo": "gemini-3.1-flash-lite",
+  "fiel": false,
+  "severidade": 3,
+  "justificativa": "O patch falha na regra de usar apelidos únicos. O injetor utilizou o mesmo nome '_smell' para todos os 10 imports dentro da função. Embora o Python permita isso, a regra de transformação exigia explicitamente apelidos únicos para evitar conflitos e garantir que o smell fosse injetado de forma robusta. Além disso, a dose de 10 ocorrências foi atingida, mas a violação da regra de nomenclatura compromete a qualidade da implementação do smell.",
+  "em": "2026-11-05T13:33:47+00:00"
+}

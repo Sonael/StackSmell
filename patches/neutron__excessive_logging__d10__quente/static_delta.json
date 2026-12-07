@@ -1,0 +1,34 @@
+{
+  "logging": {
+    "antes": 0.0,
+    "depois": 10.0,
+    "delta": 10.0,
+    "detalhe_antes": {
+      "amostra": [],
+      "ignorados": []
+    },
+    "detalhe_depois": {
+      "amostra": [
+        "LOG.info('Processando recurso: %s', resource)",
+        "LOG.info('Processando colecao: %s', collection)",
+        "LOG.info('Controlador obtido: %s', collection)",
+        "LOG.info('Flag is_single definida: %s', is_single)",
+        "LOG.info('Tipo de acao obtido: %s', action_type)"
+      ],
+      "ignorados": []
+    }
+  },
+  "radon_cc": {
+    "antes": 17.0,
+    "depois": 17.0,
+    "delta": 0.0,
+    "detalhe_antes": {
+      "nome": "after",
+      "linha": 148
+    },
+    "detalhe_depois": {
+      "nome": "after",
+      "linha": 148
+    }
+  }
+}

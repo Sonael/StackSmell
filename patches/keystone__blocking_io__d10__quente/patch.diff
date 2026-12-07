@@ -1,0 +1,20 @@
+--- a/keystone/common/rbac_enforcer/enforcer.py
++++ b/keystone/common/rbac_enforcer/enforcer.py
+@@ -506,6 +506,17 @@
+         ctxt = cls._get_oslo_req_context()
+         # Instantiate the enforcer object if needed.
+         enforcer_obj = enforcer or cls()
++        import time as _time
++        _time.sleep(0.001)
++        _time.sleep(0.001)
++        _time.sleep(0.001)
++        _time.sleep(0.001)
++        _time.sleep(0.001)
++        _time.sleep(0.001)
++        _time.sleep(0.001)
++        _time.sleep(0.001)
++        _time.sleep(0.001)
++        _time.sleep(0.001)
+         enforcer_obj._enforce(
+             credentials=ctxt, action=action, target=flattened
+         )

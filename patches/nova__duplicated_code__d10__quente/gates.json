@@ -1,0 +1,98 @@
+[
+  {
+    "gate": "aplica",
+    "ok": true,
+    "detalhe": "aplicado e compilando (+20 -0)",
+    "feedback": "",
+    "dados": {
+      "adicionadas": 20,
+      "removidas": 0
+    }
+  },
+  {
+    "gate": "raio",
+    "ok": true,
+    "detalhe": "1 arquivo, dentro de _process_stack (linhas 528-618, +20 -0)",
+    "feedback": "",
+    "dados": {
+      "inicio": 528,
+      "fim": 618,
+      "adicionadas": 20,
+      "removidas": 0
+    }
+  },
+  {
+    "gate": "detector",
+    "ok": true,
+    "detalhe": "duplication: 4 -> 14 (delta +10)",
+    "feedback": "",
+    "dados": {
+      "resultados": [
+        {
+          "detector": "duplication",
+          "criterio": "delta == dose",
+          "antes": 4.0,
+          "depois": 14.0,
+          "delta": 10.0,
+          "passou": true,
+          "explicacao": "antes=4, depois=14, delta=10, dose=10 | criterio: delta == dose",
+          "detalhe_depois": {
+            "distintos_repetidos": 3,
+            "amostra": [
+              "meth = self.get_method(request, action, content_type, body)",
+              "return Fault(webob.exc.HTTPBadRequest(explanation=msg))",
+              "msg = _('Malformed request body')"
+            ]
+          },
+          "papel": "primario",
+          "bloqueante": true
+        },
+        {
+          "detector": "pylint_msg",
+          "criterio": "presente_depois",
+          "antes": 0.0,
+          "depois": 0.0,
+          "delta": 0.0,
+          "passou": false,
+          "explicacao": "depois=0 (esperado > 0)",
+          "detalhe_depois": {
+            "mensagem": "R0801",
+            "linhas": []
+          },
+          "papel": "secundario",
+          "bloqueante": false
+        }
+      ]
+    }
+  },
+  {
+    "gate": "cobertura",
+    "ok": true,
+    "detalhe": "1 de 1 trecho(s) do smell executam sob a carga (100%; minimo 100%)",
+    "feedback": "",
+    "dados": {
+      "blocos": 1,
+      "executados": 1,
+      "fracao": 1.0
+    }
+  },
+  {
+    "gate": "testes",
+    "ok": true,
+    "detalhe": "Ran 127 tests in 2.896s",
+    "feedback": "",
+    "dados": {
+      "excluidos": [],
+      "preexistentes": []
+    }
+  },
+  {
+    "gate": "boot",
+    "ok": true,
+    "detalhe": "servicos ativos e compute.servers respondeu",
+    "feedback": "",
+    "dados": {
+      "smoke": "compute.servers"
+    }
+  }
+]

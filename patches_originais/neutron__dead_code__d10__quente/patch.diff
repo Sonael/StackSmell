@@ -1,0 +1,110 @@
+--- a/neutron/pecan_wsgi/hooks/policy_enforcement.py
++++ b/neutron/pecan_wsgi/hooks/policy_enforcement.py
+@@ -258,3 +258,107 @@
+             LOG.debug("Attributes excluded by policy engine: %s",
+                       attributes_to_exclude)
+         return attributes_to_exclude
++
++
++def _validate_policy_action_syntax(action_string):
++    if not action_string or not isinstance(action_string, str):
++        return False
++    parts = action_string.split(':')
++    if len(parts) < 2:
++        return False
++    return all(len(p) > 0 for p in parts)
++
++
++def _format_resource_collection_name(resource_name, pluralize=True):
++    if not resource_name:
++        return ''
++    cleaned = resource_name.strip().lower()
++    if pluralize and not cleaned.endswith('s'):
++        if cleaned.endswith('y'):
++            return cleaned[:-1] + 'ies'
++        return cleaned + 's'
++    return cleaned
++
++
++def _extract_neutron_context_tenant(context_dict):
++    if not context_dict or not isinstance(context_dict, dict):
++        return None
++    return (
++        context_dict.get('project_id') or
++        context_dict.get('tenant_id') or
++        context_dict.get('domain_id')
++    )
++
++
++def _sanitize_policy_rule_parameters(rule_params):
++    if not rule_params or not isinstance(rule_params, dict):
++        return {}
++    sanitized = {}
++    for key, val in rule_params.items():
++        if val is not None and str(val).strip():
++            sanitized[str(key).lower()] = str(val).strip()
++    return sanitized
++
++
++def _build_default_not_found_response():
++    return {
++        'type': 'HTTPNotFound',
++        'message': 'The requested resource could not be found.',
++        'detail': 'Resource does not exist or access is restricted.'
++    }
++
++
++def _verify_request_content_type_header(request_obj):
++    if not request_obj or not hasattr(request_obj, 'content_type'):
++        return False
++    content_type = request_obj.content_type
++    if not content_type:
++        return False
++    return 'application/json' in content_type.lower()
++
++
++def _compute_pagination_offset_limit(query_params):
++    if not query_params or not isinstance(query_params, dict):
++        return 0, 100
++    try:
++        limit = int(query_params.get('limit', 100))
++        offset = int(query_params.get('offset', 0))
++    except (TypeError, ValueError):
++        limit = 100
++        offset = 0
++    return max(0, offset), max(1, min(limit, 1000))
++
++
++def _transform_plugin_handler_mapping(handler_dict):
++    if not handler_dict or not isinstance(handler_dict, dict):
++        return {}
++    transformed = {}
++    for action_key, handler_func in handler_dict.items():
++        if handler_key and handler_func:
++            transformed[str(action_key).upper()] = handler_func
++    return transformed
++
++
++def _evaluate_custom_policy_constraints(constraint_list, target_data):
++    if not constraint_list or not isinstance(constraint_list, list):
++        return True
++    if not target_data or not isinstance(target_data, dict):
++        return False
++    matched_all = True
++    for constraint in constraint_list:
++        field = constraint.get('field')
++        expected = constraint.get('value')
++        if field and target_data.get(field) != expected:
++            matched_all = False
++            break
++    return matched_all
++
++
++def _serialize_policy_enforcement_audit_log(request_state, decision_result):
++    audit_record = {
++        'method': getattr(request_state.request, 'method', 'UNKNOWN'),
++        'path': getattr(request_state.request, 'path', '/'),
++        'allowed': bool(decision_result),
++        'timestamp': None
++    }
++    return audit_record

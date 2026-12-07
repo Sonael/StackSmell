@@ -1,0 +1,7 @@
+{
+  "modelo": "gemini-3.1-flash-lite",
+  "fiel": false,
+  "severidade": 3,
+  "justificativa": "O patch insere apenas 9 linhas de código comentado, falhando em atingir a dose pedida de 10 ocorrências. Embora as linhas inseridas sigam o padrão de código comentado, a falha na quantidade solicitada torna o patch incompleto em relação aos requisitos do experimento.",
+  "em": "2026-11-01T14:41:47+00:00"
+}

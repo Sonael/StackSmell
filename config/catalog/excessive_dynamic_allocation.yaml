@@ -1,0 +1,63 @@
+id: excessive_dynamic_allocation
+camada: 3
+nome: "Alocacao dinamica excessiva"
+referencia: "Smith e Williams, Software Performance AntiPatterns (WOSP 2000) - Excessive Dynamic Allocation"
+
+definicao: >
+  Objetos criados sem necessidade no caminho da requisicao: copias de
+  colecoes que so sao lidas, conversoes para um tipo que ja era o certo,
+  estruturas temporarias descartadas logo em seguida. Cada chamada da funcao
+  aloca e depois libera esses objetos.
+
+hipotese_impacto: >
+  Aumento de CPU (alocar, copiar e liberar) e de memoria de trabalho do
+  processo (mais objetos vivos e mais trabalho do coletor de lixo), crescendo
+  com o tamanho das colecoes copiadas.
+
+regras_transformacao:
+  - "Inserir N alocacoes desnecessarias, cada uma num ponto diferente, sempre como COPIA de um valor que a funcao ja usa SO PARA LEITURA, colocada no proprio uso."
+  - "Formas permitidas (cada chamada conta uma ocorrencia): iterar sobre uma copia ('for k in list(search_opts):'), testar pertinencia numa copia ('if key in tuple(allowed):'), ler de uma copia ('dict(policy_dict).get(x)'), passar uma copia a uma funcao que so le ('len(list(items))')."
+  - "Usar so construtores embutidos: list, dict, tuple, set, sorted."
+  - "Colocar as alocacoes em trechos que a requisicao executa, fora de lacos (cada ocorrencia roda uma vez por passagem pela funcao)."
+
+restricoes:
+  - "NUNCA trocar um objeto que depois e MODIFICADO pela sua copia (ex.: NAO 'opts = dict(opts)' se opts recebe itens depois): a modificacao deixaria de chegar a quem espera por ela e o comportamento muda."
+  - "Nao copiar objetos que nao sao colecoes simples (sessao do banco, contexto da requisicao, request, objetos do ORM)."
+  - "Nao usar copy.deepcopy nem importar nada novo."
+  - "Nao criar variaveis que nao sao usadas: a copia precisa estar no lugar onde o valor e lido."
+  - "Nao acrescentar condicionais nem lacos."
+  - "Nao alterar a assinatura, o resultado nem os efeitos colaterais da funcao."
+  - "Nao tocar em arquivos de teste."
+
+exemplo_positivo: |
+  # antes
+  for key in search_opts:
+      if key in allowed:
+          filters[key] = search_opts[key]
+
+  # depois (2 ocorrencias)
+  for key in list(search_opts):
+      if key in tuple(allowed):
+          filters[key] = search_opts[key]
+
+exemplo_negativo: |
+  # NAO fazer: filters e modificado depois; a copia faz as modificacoes
+  # sumirem para quem usa o filters original
+  filters = dict(filters)
+  filters['deleted'] = False
+
+  # NAO fazer: copia que ninguem usa
+  _tmp = list(search_opts)
+
+detector:
+  primario:
+    ferramenta: alocacao
+    criterio: "delta >= dose"
+  secundario:
+    ferramenta: radon_cc
+    criterio: "delta == 0"
+    bloqueante: true
+
+doses: [1, 5, 10]
+localizacoes: [quente]
+modulos: [nova, keystone, neutron]

@@ -1,0 +1,63 @@
+id: poor_naming
+camada: 2
+nome: "Poor Naming"
+referencia: "Fowler (2018), cap. 2 — Mysterious Name"
+
+definicao: >
+  Identificadores que nao revelam intencao: nomes de uma letra, abreviacoes
+  opacas, sufixos numericos. Degradam a manutenibilidade sem tocar em
+  estrutura nem em fluxo de execucao.
+
+hipotese_impacto: >
+  NENHUM efeito em tempo de execucao. Este smell e o CONTROLE NEGATIVO do
+  experimento: se a medicao acusar diferenca significativa aqui, o problema
+  esta na montagem, nao no code smell.
+
+regras_transformacao:
+  - "Renomear N variaveis locais da funcao alvo para nomes opacos (v1, tmp2, aux3)."
+  - "Renomear TODAS as ocorrencias de cada identificador dentro do escopo."
+  - "Preservar exatamente a estrutura, o fluxo e o numero de instrucoes."
+
+restricoes:
+  - "Renomear apenas variaveis LOCAIS: nunca parametros, atributos, metodos, classes ou modulos."
+  - "Nao renomear nada que apareca em string, chave de dicionario ou log."
+  - "Nao alterar a contagem de instrucoes nem a complexidade ciclomatica."
+  - "Nao tocar em arquivos de teste."
+
+exemplo_positivo: |
+  # antes
+  def _build_filters(self, search_opts):
+      filters = {}
+      allowed = self._allowed_filters()
+      for key, value in search_opts.items():
+          if key in allowed:
+              filters[key] = value
+      return filters
+
+  # depois
+  def _build_filters(self, search_opts):
+      v1 = {}
+      v2 = self._allowed_filters()
+      for k, x in search_opts.items():
+          if k in v2:
+              v1[k] = x
+      return v1
+
+exemplo_negativo: |
+  # NAO fazer: renomear o parametro muda a chamada por palavra-chave
+  def _build_filters(self, v9):
+      ...
+
+detector:
+  primario:
+    ferramenta: naming
+    criterio: "delta >= dose"
+  secundario:
+    ferramenta: radon_cc
+    criterio: "delta == 0"
+    bloqueante: true
+
+doses: [5, 10, 15]
+localizacoes: [quente]
+modulos: [nova, keystone, neutron]
+controle_negativo: false

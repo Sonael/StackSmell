@@ -1,0 +1,49 @@
+{
+  "logging": {
+    "antes": 2.0,
+    "depois": 12.0,
+    "delta": 10.0,
+    "detalhe_antes": {
+      "amostra": [
+        "LOG.warning('RBAC: Unknown enforcement action name `%s`. Rejecting as Forbidden,",
+        "LOG.debug('RBAC: Authorizing `%(action)s(%(args)s)`', {'action': action, 'args':"
+      ],
+      "ignorados": [
+        "LOG.debug('RBAC: Authorization granted') (sem valor registrado)",
+        "LOG.warning('RBAC: Bypassing authorization') (sem valor registrado)",
+        "LOG.debug('Extracting inferred target data resulted in \"NOT FOUND (404 (sem valor registrado)",
+        "LOG.warning('Unable to extract inferred target data during enforcement (sem valor registrado)",
+        "LOG.debug(e, exc_info=True) (sem valor registrado)"
+      ]
+    },
+    "detalhe_depois": {
+      "amostra": [
+        "LOG.info('Enforcement call starting with action: %s', action)",
+        "LOG.info('Resolved action value: %s', action)",
+        "LOG.info('Enforcement check attribute set for: %s', _ENFORCEMENT_CHECK_ATTR)",
+        "LOG.info('Authentication assertion passed for action: %s', action)",
+        "LOG.info('Policy dict updated with member target type: %s', member_target_type)"
+      ],
+      "ignorados": [
+        "LOG.debug('RBAC: Authorization granted') (sem valor registrado)",
+        "LOG.warning('RBAC: Bypassing authorization') (sem valor registrado)",
+        "LOG.debug('Extracting inferred target data resulted in \"NOT FOUND (404 (sem valor registrado)",
+        "LOG.warning('Unable to extract inferred target data during enforcement (sem valor registrado)",
+        "LOG.debug(e, exc_info=True) (sem valor registrado)"
+      ]
+    }
+  },
+  "radon_cc": {
+    "antes": 19.0,
+    "depois": 19.0,
+    "delta": 0.0,
+    "detalhe_antes": {
+      "nome": "enforce_call",
+      "linha": 325
+    },
+    "detalhe_depois": {
+      "nome": "enforce_call",
+      "linha": 325
+    }
+  }
+}

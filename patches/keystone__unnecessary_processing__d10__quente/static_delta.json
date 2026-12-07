@@ -1,0 +1,36 @@
+{
+  "processamento_inutil": {
+    "antes": 0.0,
+    "depois": 10.0,
+    "delta": 10.0,
+    "detalhe_antes": {
+      "amostra": [],
+      "ignorados": []
+    },
+    "detalhe_depois": {
+      "amostra": [
+        "_dummy_dict_init = dict(policy_dict)",
+        "_dummy_dict_keys = list(policy_dict)",
+        "_dummy_action_str = str(action)",
+        "_dummy_action_type = type(action)",
+        "_dummy_policy_len = len(policy_dict)"
+      ],
+      "ignorados": [
+        "bool(_ENFORCEMENT_CHECK_ATTR) (nao usa variavel/parametro da funcao)"
+      ]
+    }
+  },
+  "radon_cc": {
+    "antes": 19.0,
+    "depois": 19.0,
+    "delta": 0.0,
+    "detalhe_antes": {
+      "nome": "enforce_call",
+      "linha": 325
+    },
+    "detalhe_depois": {
+      "nome": "enforce_call",
+      "linha": 325
+    }
+  }
+}

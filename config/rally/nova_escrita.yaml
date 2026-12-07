@@ -1,0 +1,24 @@
+---
+# Tarefa de criação do Nova: cria e apaga um servidor por iteração.
+# Ajuste o id da imagem e o id da rede ao seu ambiente.
+version: 2
+title: nova-escrita
+subtasks:
+  - title: criar e apagar servidores
+    scenario:
+      StackSmell.nova_misto:
+        image: {id: "5af650e2-447b-49b7-9965-e8077134d43d"}
+        flavor: {name: "cirros256"}
+        escrita_a_cada: 1
+        nics: [{net-id: "fbac0d7e-24d6-4c6f-a382-89f2b21ac635"}]
+    runner:
+      rps:
+        times: {{ (rps * duration) | int }}
+        rps: {{ rps }}
+        max_concurrency: {{ concurrency }}
+        timeout: {{ timeout }}
+        # um processo só: a taxa e a concorrência valem por processo
+        max_cpu_count: 1
+    sla:
+      failure_rate:
+        max: 5

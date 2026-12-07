@@ -1,0 +1,63 @@
+id: dead_code
+camada: 1
+nome: "Codigo morto"
+referencia: "Martin (2008), cap. 17 — G9: Dead Code / F4: Dead Function"
+
+definicao: >
+  Funcoes, metodos ou ramos que nunca sao alcancados em tempo de execucao.
+  Nao afetam o resultado, mas aumentam o tamanho do modulo, o tempo de import
+  e o custo de manutencao.
+
+hipotese_impacto: >
+  Efeito concentrado no tempo de carga do modulo e na memoria residente do
+  processo. Pouco ou nenhum efeito em latencia por requisicao.
+
+regras_transformacao:
+  - "Acrescentar N funcoes de modulo que nunca sao chamadas."
+  - "Cada funcao deve ter corpo plausivel: calculos, validacoes ou formatacao."
+  - "Os nomes devem lembrar helpers reais do modulo, nao 'funcao_morta_1'."
+  - "As funcoes vao ao final do arquivo, apos a ultima definicao existente."
+
+restricoes:
+  - "Nao chamar as funcoes acrescentadas em lugar nenhum."
+  - "Nao alterar nenhuma funcao ou classe existente."
+  - "Nao introduzir imports que ainda nao estejam no arquivo."
+  - "Nao tocar em arquivos de teste."
+
+exemplo_positivo: |
+  # acrescentado ao final do modulo, nunca chamado
+  def _normalize_flavor_extra_specs(specs):
+      normalized = {}
+      for key, value in (specs or {}).items():
+          if isinstance(value, str):
+              normalized[key] = value.strip().lower()
+          else:
+              normalized[key] = value
+      return normalized
+
+exemplo_negativo: |
+  # NAO fazer: nome sintetico e corpo trivial denunciam a injecao
+  def funcao_morta_1():
+      valor = 1
+      return valor
+
+  # NAO fazer: funcoes dentro de outra funcao ou sob `if False:` nao sao
+  # codigo morto de modulo (sao recriadas a cada chamada ou descartadas)
+  if False:
+      def _helper():
+          return None
+
+detector:
+  primario:
+    ferramenta: vulture_dead
+    criterio: "delta == dose"
+  secundario:
+    ferramenta: radon_raw
+    metrica: loc
+    criterio: "delta > 0"
+
+doses: [1, 5, 10, 25]
+localizacoes: [quente, frio]
+modulos: [nova, keystone, neutron]
+exige_execucao: false
+modo: anexo

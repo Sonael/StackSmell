@@ -1,0 +1,65 @@
+--- a/nova/api/openstack/wsgi.py
++++ b/nova/api/openstack/wsgi.py
+@@ -531,11 +531,14 @@
+ 
+         # Get the implementing method
+         try:
++            # meth = self.get_method(request, action, content_type, body)
+             meth = self.get_method(request, action,
+                                    content_type, body)
+         except (AttributeError, TypeError):
++            # return Fault(webob.exc.HTTPInternalServerError())
+             return Fault(webob.exc.HTTPNotFound())
+         except KeyError as ex:
++            # msg = _("Invalid action: %s") % ex.args[0]
+             msg = _("There is no such action: %s") % ex.args[0]
+             return Fault(webob.exc.HTTPBadRequest(explanation=msg))
+         except exception.MalformedRequestBody:
+@@ -543,26 +546,31 @@
+             return Fault(webob.exc.HTTPBadRequest(explanation=msg))
+ 
+         if body:
++            # msg = _("Action: '%(action)s'") % {'action': action}
+             msg = _("Action: '%(action)s', calling method: %(meth)s, body: "
+                     "%(body)s") % {'action': action,
+                                    'body': str(body, 'utf-8'),
+                                    'meth': str(meth)}
+             LOG.debug(strutils.mask_password(msg))
+         else:
++            # LOG.debug("Calling method %s", meth)
+             LOG.debug("Calling method '%(meth)s'",
+                       {'meth': str(meth)})
+ 
+         # Now, deserialize the request body...
+         try:
++            # contents = self._get_request_content(body, request)
+             contents = self._get_request_content(body, request)
+         except exception.MalformedRequestBody:
+             msg = _("Malformed request body")
+             return Fault(webob.exc.HTTPBadRequest(explanation=msg))
+ 
+         # Update the action args
++        # action_args = dict(contents)
+         action_args.update(contents)
+ 
+         project_id = action_args.pop("project_id", None)
++        # context = request.environ.get('nova.context', None)
+         context = request.environ.get('nova.context')
+         if (context and project_id and (project_id != context.project_id)):
+             msg = _("Malformed request URL: URL's project_id '%(project_id)s'"
+@@ -577,6 +585,7 @@
+             with ResourceExceptionHandler():
+                 action_result = self.dispatch(meth, request, action_args)
+         except Fault as ex:
++            # response = Fault(ex)
+             response = ex
+ 
+         if not response:
+@@ -613,6 +622,7 @@
+                 response.headers[LEGACY_API_VERSION_REQUEST_HEADER] = \
+                     request.api_version_request.get_string()
+                 response.headers.add('Vary', API_VERSION_REQUEST_HEADER)
++                # response.headers.add('Vary', LEGACY_API_VERSION_REQUEST_HEADER)
+                 response.headers.add('Vary', LEGACY_API_VERSION_REQUEST_HEADER)
+ 
+         return response

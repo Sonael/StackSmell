@@ -1,0 +1,19 @@
+---
+# Tarefa de leitura do Nova: lista os servidores com os detalhes.
+version: 2
+title: nova-leitura
+
+subtasks:
+  - title: listar servidores
+    scenario:
+      NovaServers.list_servers:
+        detailed: true
+    runner:
+      rps:
+        times: {{ (rps * duration) | int }}
+        rps: {{ rps }}
+        max_concurrency: {{ concurrency }}
+        timeout: {{ timeout }}
+    sla:
+      failure_rate:
+        max: 5

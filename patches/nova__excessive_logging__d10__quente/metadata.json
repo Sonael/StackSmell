@@ -1,0 +1,18 @@
+{
+  "modulo": "nova",
+  "smell_id": "excessive_logging",
+  "dose": 10,
+  "localizacao": "quente",
+  "arquivo": "nova/api/openstack/wsgi.py",
+  "funcao": "_process_stack",
+  "commit_base": "707063a9ee90bc06396591ff3f3b7c2998cd20fc",
+  "patch_id": "nova__excessive_logging__d10__quente",
+  "gerado_em": "2026-11-02T05:26:55+00:00",
+  "tentativas": 3,
+  "camada": 3,
+  "smell_nome": "Log em excesso",
+  "controle_negativo": false,
+  "preservacao": "total",
+  "fracao_executada": 1.0,
+  "dose_efetiva": 10.0
+}

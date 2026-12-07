@@ -1,0 +1,20 @@
+{
+  "modulo": "neutron",
+  "smell_id": "dead_code",
+  "dose": 10,
+  "localizacao": "quente",
+  "arquivo": "neutron/pecan_wsgi/hooks/policy_enforcement.py",
+  "funcao": "after",
+  "commit_base": "0f98acd1beff4c193a2ba4b0b84ef4831ff3298b",
+  "patch_id": "neutron__dead_code__d10__quente",
+  "gerado_em": "2026-11-01T14:18:20+00:00",
+  "tentativas": 1,
+  "camada": 1,
+  "smell_nome": "Codigo morto",
+  "controle_negativo": false,
+  "preservacao": "total",
+  "fracao_executada": null,
+  "dose_efetiva": null,
+  "edicao_manual": "05/11/2026: handler_key -> action_key em _transform_plugin_handler_mapping (nome inexistente numa funcao nunca chamada). Portoes locais aplica/raio/detector/cobertura ok; vulture_dead delta 10.",
+  "original_em": "data/patches_substituidos_2026-11-05/neutron__dead_code__d10__quente"
+}

@@ -1,0 +1,19 @@
+--- a/neutron/pecan_wsgi/hooks/policy_enforcement.py
++++ b/neutron/pecan_wsgi/hooks/policy_enforcement.py
+@@ -146,6 +146,16 @@
+                 raise webob.exc.HTTPNotFound(msg)
+ 
+     def after(self, state):
++        import webob as _smell
++        import webob as _smell
++        import webob as _smell
++        import webob as _smell
++        import webob as _smell
++        import webob as _smell
++        import webob as _smell
++        import webob as _smell
++        import webob as _smell
++        import webob as _smell
+         neutron_context = state.request.context.get('neutron_context')
+         resource = state.request.context.get('resource')
+         collection = state.request.context.get('collection')

@@ -1,0 +1,77 @@
+--- a/nova/api/openstack/wsgi.py
++++ b/nova/api/openstack/wsgi.py
+@@ -529,6 +529,9 @@
+                        content_type, body, accept):
+         """Implement the processing stack."""
+ 
++        import time as _time
++        _time.sleep(0.001)
++
+         # Get the implementing method
+         try:
+             meth = self.get_method(request, action,
+@@ -542,6 +545,8 @@
+             msg = _("Malformed request body")
+             return Fault(webob.exc.HTTPBadRequest(explanation=msg))
+ 
++        _time.sleep(0.001)
++
+         if body:
+             msg = _("Action: '%(action)s', calling method: %(meth)s, body: "
+                     "%(body)s") % {'action': action,
+@@ -552,12 +557,16 @@
+             LOG.debug("Calling method '%(meth)s'",
+                       {'meth': str(meth)})
+ 
++        _time.sleep(0.001)
++
+         # Now, deserialize the request body...
+         try:
+             contents = self._get_request_content(body, request)
+         except exception.MalformedRequestBody:
+             msg = _("Malformed request body")
+             return Fault(webob.exc.HTTPBadRequest(explanation=msg))
++
++        _time.sleep(0.001)
+ 
+         # Update the action args
+         action_args.update(contents)
+@@ -572,12 +581,16 @@
+                      'context_project_id': context.project_id}
+             return Fault(webob.exc.HTTPBadRequest(explanation=msg))
+ 
++        _time.sleep(0.001)
++
+         response = None
+         try:
+             with ResourceExceptionHandler():
+                 action_result = self.dispatch(meth, request, action_args)
+         except Fault as ex:
+             response = ex
++
++        _time.sleep(0.001)
+ 
+         if not response:
+             # No exceptions; convert action_result into a
+@@ -599,6 +612,8 @@
+             if resp_obj and not response:
+                 response = resp_obj.serialize(request, accept)
+ 
++        _time.sleep(0.001)
++
+         if hasattr(response, 'headers'):
+             for hdr, val in list(response.headers.items()):
+                 if not isinstance(val, str):
+@@ -614,6 +629,12 @@
+                     request.api_version_request.get_string()
+                 response.headers.add('Vary', API_VERSION_REQUEST_HEADER)
+                 response.headers.add('Vary', LEGACY_API_VERSION_REQUEST_HEADER)
++
++        _time.sleep(0.001)
++
++        _time.sleep(0.001)
++
++        _time.sleep(0.001)
+ 
+         return response
+ 

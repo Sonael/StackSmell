@@ -1,0 +1,68 @@
+id: unnecessary_processing
+camada: 3
+nome: "Processamento desnecessario"
+referencia: "Smith e Williams, Software Performance AntiPatterns (2000-2003) - Unnecessary Processing; Mehditabar, Rajput e Sharma, Watts This Smell (ICSME 2026) - Resultless Computation (C1.S5) e Unnecessary Object (C6.S1); Aneggi, Stoico e Janes, Performance Antipatterns: Angel or Devil for Power Consumption? (arXiv 2602.12079, 2026)"
+
+definicao: >
+  Trabalho executado no caminho da requisicao sem ser necessario: calculos e
+  objetos temporarios sobre dados que a funcao ja tem, cujo resultado ninguem
+  usa. O resultado da funcao nao muda; cada chamada so passa a fazer mais
+  trabalho.
+
+hipotese_impacto: >
+  Aumento de CPU do processo da API (e um pouco de alocacao de memoria de vida
+  curta), com tempo de resposta pouco afetado: e o comportamento medido por
+  Aneggi et al. (2026) para Unnecessary Processing. O custo por ocorrencia
+  cresce com o tamanho dos dados processados.
+
+regras_transformacao:
+  - "Inserir N instrucoes de calculo desnecessario, cada uma num ponto diferente da funcao e cada uma DIFERENTE das outras."
+  - "Cada instrucao calcula algo a partir de variaveis locais ou parametros que a funcao ja tem, usando SO estas funcoes embutidas: len, str, repr, sorted, list, tuple, dict, set, frozenset, bool, isinstance, type, reversed, enumerate, zip, any, all, format. Podem ser combinadas (ex.: len(sorted(search_opts)), str(list(filters)))."
+  - "O resultado e descartado: a instrucao fica solta (ex.: 'sorted(search_opts)') ou vai para uma variavel nova que nunca e lida (ex.: '_total = len(list(to_process))')."
+  - "Colocar as instrucoes em trechos que a requisicao executa, fora de lacos, DEPOIS da linha em que a variavel usada recebe valor."
+
+restricoes:
+  - "Nao ler atributos (nada de x.y): em objetos do OpenStack, ler um atributo pode consultar o banco. Use so variaveis locais, parametros, indices (x['k']) e constantes."
+  - "Nao chamar metodos nem funcoes que nao estejam na lista de embutidas."
+  - "Nao usar o resultado em lugar nenhum e nao trocar nenhuma instrucao existente."
+  - "Nao repetir a mesma instrucao (repetir e outro smell, duplicated_code)."
+  - "Nao usar compreensoes, lambdas, laços ou condicionais novos."
+  - "So aplicar a funcao embutida a valores em que ela funciona (ex.: sorted e dict so em colecoes; len so no que tem tamanho); se a chamada puder lancar excecao, escolha outra."
+  - "Nao alterar a assinatura, o resultado nem os efeitos colaterais da funcao."
+  - "Nao tocar em arquivos de teste."
+
+exemplo_positivo: |
+  # antes
+  search_opts = {}
+  search_opts.update(req.GET)
+  context = req.environ['nova.context']
+
+  # depois (3 ocorrencias)
+  search_opts = {}
+  search_opts.update(req.GET)
+  sorted(search_opts)
+  _qtd_opcoes = len(list(search_opts))
+  context = req.environ['nova.context']
+  str(dict(search_opts))
+
+exemplo_negativo: |
+  # NAO fazer: atributo pode consultar o banco; metodo pode ter efeito
+  len(instance.flavor)
+  search_opts.copy()
+
+  # NAO fazer: a mesma instrucao repetida (isso e duplicated_code)
+  sorted(search_opts)
+  sorted(search_opts)
+
+detector:
+  primario:
+    ferramenta: processamento_inutil
+    criterio: "delta == dose"
+  secundario:
+    ferramenta: radon_cc
+    criterio: "delta == 0"
+    bloqueante: true
+
+doses: [1, 5, 10]
+localizacoes: [quente]
+modulos: [nova, keystone, neutron]

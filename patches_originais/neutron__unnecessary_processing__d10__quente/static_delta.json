@@ -1,0 +1,32 @@
+{
+  "processamento_inutil": {
+    "antes": 0.0,
+    "depois": 10.0,
+    "delta": 10.0,
+    "detalhe_antes": {
+      "amostra": []
+    },
+    "detalhe_depois": {
+      "amostra": [
+        "_t1 = str(bool(collection))",
+        "_t2 = len(str(resource))",
+        "_t3 = type(is_single)",
+        "_t4 = repr(key)",
+        "_t5 = bool(to_process)"
+      ]
+    }
+  },
+  "radon_cc": {
+    "antes": 17.0,
+    "depois": 17.0,
+    "delta": 0.0,
+    "detalhe_antes": {
+      "nome": "after",
+      "linha": 148
+    },
+    "detalhe_depois": {
+      "nome": "after",
+      "linha": 148
+    }
+  }
+}

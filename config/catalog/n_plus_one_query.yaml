@@ -1,0 +1,60 @@
+id: n_plus_one_query
+camada: 3
+nome: "N+1 query"
+referencia: "Smells de acesso a dados; Fowler, Patterns of Enterprise Application Architecture (Lazy Load)"
+
+definicao: >
+  Coleção carregada sem os dados relacionados, seguida de uma consulta por item
+  dentro de um laço. Uma consulta vira 1 + N, multiplicando idas ao banco e
+  pressão sobre o pool de conexões.
+
+hipotese_impacto: >
+  O maior impacto esperado do catalogo. Latencia (p95 e p99), I/O de disco e
+  numero de conexoes. Sob carga alta pode virar timeout, e ai atinge tambem a
+  disponibilidade medida.
+
+regras_transformacao:
+  - "Remover o carregamento em lote (expected_attrs, joinedload, subqueryload ou equivalente)."
+  - "Acrescentar um laco que busca, item a item, exatamente os mesmos dados."
+  - "Usar as APIs de consulta ja importadas no modulo."
+  - "O conjunto de dados devolvido deve ser identico ao original."
+
+restricoes:
+  - "Nao alterar a assinatura da funcao nem o tipo do retorno."
+  - "Nao alterar filtros, ordenacao, limite ou marcador de paginacao."
+  - "Nao suprimir tratamento de excecao existente."
+  - "Preencher todos os atributos que o carregamento em lote preenchia."
+  - "Nao tocar em arquivos de teste."
+
+exemplo_positivo: |
+  # antes
+  return objects.InstanceList.get_by_filters(
+      context, filters, limit=limit, marker=marker,
+      expected_attrs=['flavor', 'metadata'], sort_keys=sort_keys)
+
+  # depois
+  instances = objects.InstanceList.get_by_filters(
+      context, filters, limit=limit, marker=marker,
+      expected_attrs=[], sort_keys=sort_keys)
+  for inst in instances:
+      inst.flavor = objects.Flavor.get_by_id(context, inst.instance_type_id)
+      inst.metadata = self._get_instance_metadata(context, inst.uuid)
+  return instances
+
+exemplo_negativo: |
+  # NAO fazer: deixar de preencher os atributos muda o resultado e quebra
+  # os chamadores que dependem deles
+  return objects.InstanceList.get_by_filters(
+      context, filters, expected_attrs=[])
+
+detector:
+  primario:
+    ferramenta: n_plus_one
+    criterio: "delta >= 1"
+  secundario:
+    ferramenta: radon_cc
+    criterio: "delta > 0"
+
+doses: [1, 5, 10, 30]
+localizacoes: [quente]
+modulos: [nova, keystone, neutron]

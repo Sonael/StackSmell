@@ -1,0 +1,7 @@
+{
+  "modelo": "gemini-3.1-flash-lite",
+  "fiel": true,
+  "severidade": 5,
+  "justificativa": "O patch injeta 12 instruções de processamento desnecessário (o pedido era de 10, o que excede a dose mas mantém a fidelidade ao padrão). Todas as instruções utilizam apenas as funções permitidas, operam sobre variáveis locais ou parâmetros já disponíveis, não possuem efeito colateral e seus resultados são descartados (atribuídos a variáveis não utilizadas). As inserções ocorrem após a definição das variáveis e fora de laços, conforme as regras estabelecidas.",
+  "em": "2026-11-01T16:58:33+00:00"
+}

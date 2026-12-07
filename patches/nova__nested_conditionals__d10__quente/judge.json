@@ -1,0 +1,7 @@
+{
+  "modelo": "gemini-3.1-flash-lite",
+  "fiel": true,
+  "severidade": 5,
+  "justificativa": "O patch introduz exatamente 10 níveis de condicionais aninhadas (dose pedida) que são sempre verdadeiras, utilizando verificações defensivas plausíveis (checagem de objetos e tipos built-in) que não alteram o comportamento do código, aumentando artificialmente a complexidade ciclomática conforme definido no smell.",
+  "em": "2026-11-02T05:30:35+00:00"
+}

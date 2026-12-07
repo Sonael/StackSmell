@@ -1,0 +1,7 @@
+{
+  "modelo": "gemini-3.1-flash-lite",
+  "fiel": false,
+  "severidade": 1,
+  "justificativa": "O patch falha em seguir as regras de transformação estabelecidas. Embora tenha inserido 10 imports, eles foram colocados em um único bloco sequencial, violando a regra de 'inserir N instruções import em pontos diferentes'. Além disso, a redundância excessiva de importar o mesmo módulo 10 vezes no mesmo escopo imediato torna o código artificial e não reflete uma prática comum de 'esconder dependências', mas sim uma poluição deliberada.",
+  "em": "2026-11-02T05:17:38+00:00"
+}

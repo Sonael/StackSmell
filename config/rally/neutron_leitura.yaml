@@ -1,0 +1,19 @@
+---
+# Tarefa de leitura do Neutron: lista as redes.
+version: 2
+title: neutron-leitura
+
+subtasks:
+  - title: listar redes
+    scenario:
+      # cenário definido em config/rally/plugins
+      StackSmell.list_networks: {}
+    runner:
+      rps:
+        times: {{ (rps * duration) | int }}
+        rps: {{ rps }}
+        max_concurrency: {{ concurrency }}
+        timeout: {{ timeout }}
+    sla:
+      failure_rate:
+        max: 5

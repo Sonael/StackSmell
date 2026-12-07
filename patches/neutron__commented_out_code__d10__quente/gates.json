@@ -1,0 +1,94 @@
+[
+  {
+    "gate": "aplica",
+    "ok": true,
+    "detalhe": "aplicado e compilando (+10 -0)",
+    "feedback": "",
+    "dados": {
+      "adicionadas": 10,
+      "removidas": 0
+    }
+  },
+  {
+    "gate": "raio",
+    "ok": true,
+    "detalhe": "1 arquivo, dentro de after (linhas 148-204, +10 -0)",
+    "feedback": "",
+    "dados": {
+      "inicio": 148,
+      "fim": 204,
+      "adicionadas": 10,
+      "removidas": 0
+    }
+  },
+  {
+    "gate": "detector",
+    "ok": true,
+    "detalhe": "comentario_codigo: 0 -> 10 (delta +10)",
+    "feedback": "",
+    "dados": {
+      "resultados": [
+        {
+          "detector": "comentario_codigo",
+          "criterio": "delta >= dose",
+          "antes": 0.0,
+          "depois": 10.0,
+          "delta": 10.0,
+          "passou": true,
+          "explicacao": "antes=0, depois=10, delta=10, dose=10 | criterio: delta >= dose",
+          "detalhe_depois": {
+            "amostra": [
+              "# if state.request.method not in pecan_constants.ACTION_MAP: return",
+              "# if not data: return None",
+              "# action_type = 'get'",
+              "# to_process = data.get(resource) if is_single else data.get(collectio",
+              "# resp = []"
+            ]
+          },
+          "papel": "primario",
+          "bloqueante": true
+        },
+        {
+          "detector": "codigo_ast",
+          "criterio": "delta == 0",
+          "antes": 1953623174.0,
+          "depois": 1953623174.0,
+          "delta": 0.0,
+          "passou": true,
+          "explicacao": "antes=1.95362e+09, depois=1.95362e+09, delta=0, dose=10 | criterio: delta == 0",
+          "detalhe_depois": {},
+          "papel": "secundario",
+          "bloqueante": true
+        }
+      ]
+    }
+  },
+  {
+    "gate": "cobertura",
+    "ok": true,
+    "detalhe": "commented_out_code isento (nao depende de executar)",
+    "feedback": "",
+    "dados": {
+      "pulado": true
+    }
+  },
+  {
+    "gate": "testes",
+    "ok": true,
+    "detalhe": "Ran 23 tests in 7.629s",
+    "feedback": "",
+    "dados": {
+      "excluidos": [],
+      "preexistentes": []
+    }
+  },
+  {
+    "gate": "boot",
+    "ok": true,
+    "detalhe": "servicos ativos e network.networks respondeu",
+    "feedback": "",
+    "dados": {
+      "smoke": "network.networks"
+    }
+  }
+]

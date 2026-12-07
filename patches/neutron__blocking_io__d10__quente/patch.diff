@@ -1,0 +1,57 @@
+--- a/neutron/pecan_wsgi/hooks/policy_enforcement.py
++++ b/neutron/pecan_wsgi/hooks/policy_enforcement.py
+@@ -146,8 +146,12 @@
+                 raise webob.exc.HTTPNotFound(msg)
+ 
+     def after(self, state):
++        import time as _time
++        _time.sleep(0.001)
+         neutron_context = state.request.context.get('neutron_context')
++        _time.sleep(0.001)
+         resource = state.request.context.get('resource')
++        _time.sleep(0.001)
+         collection = state.request.context.get('collection')
+         controller = utils.get_controller(state)
+         if not resource:
+@@ -156,25 +160,30 @@
+         # NOTE(kevinbenton): extension listing isn't controlled by policy
+         if resource == 'extension':
+             return
++        _time.sleep(0.001)
+         try:
+             data = state.response.json
+         except ValueError:
+             return
+         if state.request.method not in pecan_constants.ACTION_MAP:
+             return
++        _time.sleep(0.001)
+         if not data or (resource not in data and collection not in data):
+             return
+         is_single = resource in data
+         action_type = pecan_constants.ACTION_MAP[state.request.method]
++        _time.sleep(0.001)
+         if action_type == 'get':
+             action = controller.plugin_handlers[controller.SHOW]
+         else:
+             action = controller.plugin_handlers[action_type]
+         key = resource if is_single else collection
++        _time.sleep(0.001)
+         to_process = [data[resource]] if is_single else data[collection]
+         # in the single case, we enforce which raises on violation
+         # in the plural case, we just check so violating items are hidden
+         policy_method = policy.enforce if is_single else policy.check
++        _time.sleep(0.001)
+         try:
+             resp = [self._get_filtered_item(state.request, controller,
+                                             resource, collection, item)
+@@ -199,8 +208,10 @@
+             state.response.content_type = 'application/json'
+             return
+ 
++        _time.sleep(0.001)
+         if is_single:
+             resp = resp[0]
++        _time.sleep(0.001)
+         state.response.json = {key: resp}
+ 
+     def _get_filtered_item(self, request, controller, resource, collection,

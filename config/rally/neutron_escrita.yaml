@@ -1,0 +1,20 @@
+---
+# Tarefa de criação do Neutron: cria e apaga uma rede por iteração.
+version: 2
+title: neutron-escrita
+subtasks:
+  - title: criar e apagar redes
+    scenario:
+      StackSmell.neutron_misto:
+        escrita_a_cada: 1
+    runner:
+      rps:
+        times: {{ (rps * duration) | int }}
+        rps: {{ rps }}
+        max_concurrency: {{ concurrency }}
+        timeout: {{ timeout }}
+        # um processo só: a taxa e a concorrência valem por processo
+        max_cpu_count: 1
+    sla:
+      failure_rate:
+        max: 5

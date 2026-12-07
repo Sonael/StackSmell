@@ -1,0 +1,30 @@
+{
+  "modulo": "keystone",
+  "smell_id": "unnecessary_processing",
+  "dose": 10,
+  "localizacao": "quente",
+  "arquivo": "keystone/common/rbac_enforcer/enforcer.py",
+  "funcao": "enforce_call",
+  "commit_base": "35308cbe6102ecb8757fe0a53fbe9219f06c3903",
+  "patch_id": "keystone__unnecessary_processing__d10__quente",
+  "gerado_em": "2026-11-01T16:58:33+00:00",
+  "tentativas": 4,
+  "camada": 3,
+  "smell_nome": "Processamento desnecessario",
+  "controle_negativo": false,
+  "preservacao": "total",
+  "fracao_executada": 1.0,
+  "dose_efetiva": 10.0,
+  "edicao_manual": {
+    "em": "2026-11-05T13:49:25Z",
+    "motivo": "portao 7 (variaveis, max 1 nome local novo): o Gemini nao produziu versao aprovada em 2 rodadas de geracao (contagem 9/11, cobertura 80%, testes quebrados, 503)",
+    "mudanca": "as 10 expressoes inuteis deixam de ser atribuidas a _dummy_* (0 nomes locais)",
+    "regex": [
+      "(?m)^(\\+ +)_dummy_[a-z_]+ = ",
+      "\\1"
+    ],
+    "linhas_editadas": 10,
+    "patch_original": "/home/ubuntu/smellbench/data/patches_substituidos_2026-11-05/keystone__unnecessary_processing__d10__quente__antes_portao7"
+  },
+  "original_em": "data/patches_substituidos_2026-11-05/keystone__unnecessary_processing__d10__quente"
+}

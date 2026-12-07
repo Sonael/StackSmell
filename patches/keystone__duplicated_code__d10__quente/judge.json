@@ -1,0 +1,7 @@
+{
+  "modelo": "gemini-3.1-flash-lite",
+  "fiel": true,
+  "severidade": 5,
+  "justificativa": "O patch introduz 11 chamadas redundantes e idênticas à função '_extract_filter_values' (a original mais 10 repetições), recomputando o mesmo valor desnecessariamente dentro do mesmo escopo da função, o que caracteriza perfeitamente o smell de código duplicado conforme as regras estabelecidas.",
+  "em": "2026-11-01T13:54:10+00:00"
+}

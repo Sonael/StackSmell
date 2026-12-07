@@ -1,0 +1,23 @@
+# infraestrutura
+paramiko>=3.4
+python-dotenv>=1.0
+PyYAML>=6.0
+requests>=2.31
+
+# OpenStack
+openstacksdk>=3.0
+
+# análise estática e detectores
+radon>=6.0
+pylint>=3.0
+vulture>=2.11
+unidiff>=0.7
+
+# análise de dados
+pandas>=2.0
+numpy>=1.26
+scipy>=1.11
+matplotlib>=3.8
+
+# testes
+pytest>=8.0

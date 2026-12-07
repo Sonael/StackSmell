@@ -1,0 +1,64 @@
+id: blocking_io
+camada: 3
+nome: "I/O bloqueante em greenthread"
+referencia: "Anti-padrao de concorrencia cooperativa; documentacao de eventlet/OpenStack"
+
+definicao: >
+  Chamada bloqueante inserida no caminho de uma requisicao. O worker que a
+  executa fica parado esperando e nao atende nenhuma outra requisicao nesse
+  tempo — no uWSGI do DevStack cada processo serve uma requisicao por vez, e
+  no eventlet uma chamada que nao cede o controle trava o worker inteiro.
+
+hipotese_impacto: >
+  Queda acentuada de throughput e explosao da cauda de latencia (p99), com CPU
+  possivelmente ESTAVEL — o processo fica parado esperando, nao trabalhando.
+  E o padrao que melhor separa medicao do lado cliente da medicao do lado
+  servidor.
+
+regras_transformacao:
+  - "Inserir N chamadas bloqueantes curtas no caminho da requisicao."
+  - "Usar espera PARADA: time.sleep do modulo time da biblioteca padrao (import time as _time; _time.sleep(0.001))."
+  - "Cada ocorrencia espera EXATAMENTE 1 milissegundo: _time.sleep(0.001), sempre o mesmo valor."
+  - "Nao alterar nenhum valor computado."
+
+restricoes:
+  - "Nao usar espera ativa (laco while sobre time.monotonic/time.time): ela trava o worker gastando CPU, e o smell deve travar SEM gastar CPU."
+  - "Nao usar eventlet.sleep nem greenthread.sleep: cedem o controle e nao contam como bloqueio."
+  - "Nao alterar o resultado nem os efeitos colaterais da funcao."
+  - "Nao usar outra duracao alem de 1 ms por ocorrencia: com a dose 10 numa funcao chamada varias vezes por requisicao, esperas maiores saturam o servico (o objetivo e degradar, nao derrubar)."
+  - "Nao alterar a assinatura da funcao."
+  - "Nao suprimir tratamento de excecao."
+  - "Nao tocar em arquivos de teste."
+
+exemplo_positivo: |
+  # antes
+  context = req.environ['nova.context']
+
+  # depois
+  import time as _time
+  _time.sleep(0.001)
+  context = req.environ['nova.context']
+
+exemplo_negativo: |
+  # NAO fazer: espera ativa trava o worker, mas gasta CPU o tempo todo
+  _deadline = _time.monotonic() + 0.001
+  while _time.monotonic() < _deadline:
+      pass
+
+  # NAO fazer: eventlet.sleep cede o controle e por isso NAO bloqueia o worker
+  import eventlet
+  eventlet.sleep(0.001)
+
+detector:
+  primario:
+    ferramenta: blocking_io
+    criterio: "delta == dose"
+    espera: parada
+  secundario:
+    ferramenta: espera_ativa
+    criterio: "delta == 0"
+    bloqueante: true
+
+doses: [1, 3, 5, 10]
+localizacoes: [quente]
+modulos: [nova, keystone, neutron]

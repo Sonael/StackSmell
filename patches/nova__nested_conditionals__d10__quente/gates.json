@@ -1,0 +1,96 @@
+[
+  {
+    "gate": "aplica",
+    "ok": true,
+    "detalhe": "aplicado e compilando (+12 -2)",
+    "feedback": "",
+    "dados": {
+      "adicionadas": 12,
+      "removidas": 2
+    }
+  },
+  {
+    "gate": "raio",
+    "ok": true,
+    "detalhe": "1 arquivo, dentro de _process_stack (linhas 528-618, +12 -2)",
+    "feedback": "",
+    "dados": {
+      "inicio": 528,
+      "fim": 618,
+      "adicionadas": 12,
+      "removidas": 2
+    }
+  },
+  {
+    "gate": "detector",
+    "ok": true,
+    "detalhe": "radon_cc: 22 -> 32 (delta +10)",
+    "feedback": "",
+    "dados": {
+      "resultados": [
+        {
+          "detector": "radon_cc",
+          "criterio": "delta == dose",
+          "antes": 22.0,
+          "depois": 32.0,
+          "delta": 10.0,
+          "passou": true,
+          "explicacao": "antes=22, depois=32, delta=10, dose=10 | criterio: delta == dose",
+          "detalhe_depois": {
+            "nome": "_process_stack",
+            "linha": 528
+          },
+          "papel": "primario",
+          "bloqueante": true
+        },
+        {
+          "detector": "condicao_opcional",
+          "criterio": "delta == 0",
+          "antes": 2.0,
+          "depois": 2.0,
+          "delta": 0.0,
+          "passou": true,
+          "explicacao": "antes=2, depois=2, delta=0, dose=10 | criterio: delta == 0",
+          "detalhe_depois": {
+            "amostra": [
+              "body",
+              "context and project_id and (project_id != context.project_id"
+            ]
+          },
+          "papel": "secundario",
+          "bloqueante": true
+        }
+      ]
+    }
+  },
+  {
+    "gate": "cobertura",
+    "ok": true,
+    "detalhe": "1 de 1 trecho(s) do smell executam sob a carga (100%; minimo 100%)",
+    "feedback": "",
+    "dados": {
+      "blocos": 1,
+      "executados": 1,
+      "fracao": 1.0
+    }
+  },
+  {
+    "gate": "testes",
+    "ok": true,
+    "detalhe": "Ran 127 tests in 2.804s",
+    "feedback": "",
+    "dados": {
+      "excluidos": [],
+      "preexistentes": []
+    }
+  },
+  {
+    "gate": "boot",
+    "ok": true,
+    "detalhe": "servicos ativos e compute.servers respondeu",
+    "feedback": "",
+    "dados": {
+      "smoke": "compute.servers"
+    }
+  }
+]

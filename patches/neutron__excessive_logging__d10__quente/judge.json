@@ -1,0 +1,7 @@
+{
+  "modelo": "gemini-3.1-flash-lite",
+  "fiel": true,
+  "severidade": 5,
+  "justificativa": "O patch insere exatamente 10 chamadas de LOG.info no fluxo de execução da função 'after', utilizando variáveis locais existentes e seguindo o padrão de formatação solicitado. O impacto no desempenho é significativo, pois as chamadas ocorrem em cada requisição, caracterizando o anti-padrão de logging excessivo conforme definido.",
+  "em": "2026-11-02T05:25:58+00:00"
+}

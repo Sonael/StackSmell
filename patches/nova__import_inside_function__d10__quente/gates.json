@@ -1,0 +1,111 @@
+[
+  {
+    "gate": "aplica",
+    "ok": true,
+    "detalhe": "aplicado e compilando (+10 -0)",
+    "feedback": "",
+    "dados": {
+      "adicionadas": 10,
+      "removidas": 0
+    }
+  },
+  {
+    "gate": "raio",
+    "ok": true,
+    "detalhe": "1 arquivo, dentro de _process_stack (linhas 528-618, +10 -0)",
+    "feedback": "",
+    "dados": {
+      "inicio": 528,
+      "fim": 618,
+      "adicionadas": 10,
+      "removidas": 0
+    }
+  },
+  {
+    "gate": "variaveis",
+    "ok": true,
+    "detalhe": "1 variavel(is) local(is) nova(s) (maximo 1): ['_webob']",
+    "feedback": "",
+    "dados": {
+      "novos": [
+        "_webob"
+      ]
+    }
+  },
+  {
+    "gate": "detector",
+    "ok": true,
+    "detalhe": "import_local: 0 -> 10 (delta +10)",
+    "feedback": "",
+    "dados": {
+      "resultados": [
+        {
+          "detector": "import_local",
+          "criterio": "delta == dose",
+          "antes": 0.0,
+          "depois": 10.0,
+          "delta": 10.0,
+          "passou": true,
+          "explicacao": "antes=0, depois=10, delta=10, dose=10 | criterio: delta == dose",
+          "detalhe_depois": {
+            "amostra": [
+              "import webob as _webob",
+              "import webob as _webob",
+              "import webob as _webob",
+              "import webob as _webob",
+              "import webob as _webob"
+            ],
+            "ignorados": []
+          },
+          "papel": "primario",
+          "bloqueante": true
+        },
+        {
+          "detector": "radon_cc",
+          "criterio": "delta == 0",
+          "antes": 22.0,
+          "depois": 22.0,
+          "delta": 0.0,
+          "passou": true,
+          "explicacao": "antes=22, depois=22, delta=0, dose=10 | criterio: delta == 0",
+          "detalhe_depois": {
+            "nome": "_process_stack",
+            "linha": 528
+          },
+          "papel": "secundario",
+          "bloqueante": true
+        }
+      ]
+    }
+  },
+  {
+    "gate": "cobertura",
+    "ok": true,
+    "detalhe": "1 de 1 trecho(s) do smell executam sob a carga (100%; minimo 100%)",
+    "feedback": "",
+    "dados": {
+      "blocos": 1,
+      "executados": 1,
+      "fracao": 1.0
+    }
+  },
+  {
+    "gate": "testes",
+    "ok": true,
+    "detalhe": "Ran 127 tests in 2.884s",
+    "feedback": "",
+    "dados": {
+      "excluidos": [],
+      "preexistentes": []
+    }
+  },
+  {
+    "gate": "boot",
+    "ok": true,
+    "detalhe": "servicos ativos e compute.servers respondeu",
+    "feedback": "",
+    "dados": {
+      "smoke": "compute.servers"
+    }
+  }
+]

@@ -1,0 +1,7 @@
+{
+  "modelo": "gemini-3.1-flash-lite",
+  "fiel": true,
+  "severidade": 5,
+  "justificativa": "O patch inseriu exatamente 10 linhas de código comentado, seguindo as regras de transformação. Os comentários são sintaticamente válidos como código Python, utilizam variáveis do contexto local e simulam alternativas ou versões anteriores das instruções adjacentes, caracterizando perfeitamente o smell de código comentado.",
+  "em": "2026-11-02T05:14:58+00:00"
+}

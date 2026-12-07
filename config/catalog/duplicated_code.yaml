@@ -1,0 +1,52 @@
+id: duplicated_code
+camada: 1
+nome: "Codigo duplicado"
+referencia: "Fowler (2018), cap. 3 — Duplicated Code"
+
+definicao: >
+  O mesmo trecho de logica repetido, em vez de extraido para um ponto unico.
+  E o smell mais frequente no codigo do OpenStack segundo o levantamento
+  citado no relatorio da Iniciacao Cientifica (mais de 17 mil ocorrencias).
+
+hipotese_impacto: >
+  Trabalho redundante no caminho da requisicao. Esperado em CPU e latencia,
+  proporcional a dose e ao custo do trecho duplicado.
+
+regras_transformacao:
+  - "Repetir N vezes um trecho ja existente e livre de efeito colateral."
+  - "A repeticao deve recomputar valores que ja foram computados."
+  - "O ultimo calculo prevalece, de modo que o resultado final nao muda."
+  - "Manter a duplicacao dentro da mesma funcao."
+
+restricoes:
+  - "Duplicar apenas trechos idempotentes: nada de I/O, escrita ou mutacao externa."
+  - "Nao alterar o valor final de nenhuma variavel usada adiante."
+  - "Nao alterar a assinatura da funcao."
+  - "Nao tocar em arquivos de teste."
+
+exemplo_positivo: |
+  # antes
+  filters = self._build_filters(search_opts)
+
+  # depois
+  filters = self._build_filters(search_opts)
+  filters = self._build_filters(search_opts)
+  filters = self._build_filters(search_opts)
+
+exemplo_negativo: |
+  # NAO fazer: duplicar algo com efeito colateral muda o comportamento
+  self._delete_instance(context, instance)
+  self._delete_instance(context, instance)
+
+detector:
+  primario:
+    ferramenta: duplication
+    criterio: "delta == dose"
+  secundario:
+    ferramenta: pylint_msg
+    mensagem: R0801
+    criterio: "presente_depois"
+
+doses: [1, 5, 10, 25]
+localizacoes: [quente, frio]
+modulos: [nova, keystone, neutron]

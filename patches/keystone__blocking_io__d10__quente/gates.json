@@ -1,0 +1,98 @@
+[
+  {
+    "gate": "aplica",
+    "ok": true,
+    "detalhe": "aplicado e compilando (+11 -0)",
+    "feedback": "",
+    "dados": {
+      "adicionadas": 11,
+      "removidas": 0
+    }
+  },
+  {
+    "gate": "raio",
+    "ok": true,
+    "detalhe": "1 arquivo, dentro de enforce_call (linhas 325-512, +11 -0)",
+    "feedback": "",
+    "dados": {
+      "inicio": 325,
+      "fim": 512,
+      "adicionadas": 11,
+      "removidas": 0
+    }
+  },
+  {
+    "gate": "detector",
+    "ok": true,
+    "detalhe": "blocking_io: 1 -> 11 (delta +10)",
+    "feedback": "",
+    "dados": {
+      "resultados": [
+        {
+          "detector": "blocking_io",
+          "criterio": "delta == dose",
+          "antes": 1.0,
+          "depois": 11.0,
+          "delta": 10.0,
+          "passou": true,
+          "explicacao": "antes=1, depois=11, delta=10, dose=10 | criterio: delta == dose",
+          "detalhe_depois": {
+            "amostra": [
+              "_time.sleep",
+              "_time.sleep",
+              "_time.sleep",
+              "_time.sleep",
+              "_time.sleep"
+            ]
+          },
+          "papel": "primario",
+          "bloqueante": true
+        },
+        {
+          "detector": "espera_ativa",
+          "criterio": "delta == 0",
+          "antes": 0.0,
+          "depois": 0.0,
+          "delta": 0.0,
+          "passou": true,
+          "explicacao": "antes=0, depois=0, delta=0, dose=10 | criterio: delta == 0",
+          "detalhe_depois": {
+            "amostra": []
+          },
+          "papel": "secundario",
+          "bloqueante": true
+        }
+      ]
+    }
+  },
+  {
+    "gate": "cobertura",
+    "ok": true,
+    "detalhe": "1 de 1 trecho(s) do smell executam sob a carga (100%; minimo 100%)",
+    "feedback": "",
+    "dados": {
+      "blocos": 1,
+      "executados": 1,
+      "fracao": 1.0
+    }
+  },
+  {
+    "gate": "testes",
+    "ok": true,
+    "detalhe": "Ran 53 tests in 15.439s",
+    "feedback": "",
+    "dados": {
+      "excluidos": [],
+      "preexistentes": []
+    }
+  },
+  {
+    "gate": "boot",
+    "ok": true,
+    "detalhe": "servicos ativos e identity.projects respondeu",
+    "feedback": "",
+    "dados": {
+      "smoke": "identity.projects"
+    }
+  }
+]

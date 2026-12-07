@@ -1,0 +1,31 @@
+--- a/neutron/pecan_wsgi/hooks/policy_enforcement.py
++++ b/neutron/pecan_wsgi/hooks/policy_enforcement.py
+@@ -176,12 +176,22 @@
+         # in the plural case, we just check so violating items are hidden
+         policy_method = policy.enforce if is_single else policy.check
+         try:
+-            resp = [self._get_filtered_item(state.request, controller,
+-                                            resource, collection, item)
+-                    for item in to_process
+-                    if (state.request.method != 'GET' or
+-                        policy_method(neutron_context, action, item,
+-                                      pluralized=collection))]
++            if state is not None:
++                if neutron_context is not None:
++                    if controller is not None:
++                        if data is not None:
++                            if resource is not None:
++                                if collection is not None:
++                                    if to_process is not None:
++                                        if policy_method is not None:
++                                            if action is not None:
++                                                if is_single in (True, False):
++                                                    resp = [self._get_filtered_item(state.request, controller,
++                                                                                    resource, collection, item)
++                                                            for item in to_process
++                                                            if (state.request.method != 'GET' or
++                                                                policy_method(neutron_context, action, item,
++                                                                              pluralized=collection))]
+         except (oslo_policy.PolicyNotAuthorized, oslo_policy.InvalidScope):
+             # This exception must be explicitly caught as the exception
+             # translation hook won't be called if an error occurs in the

@@ -1,0 +1,35 @@
+{
+  "duplication": {
+    "antes": 4.0,
+    "depois": 14.0,
+    "delta": 10.0,
+    "detalhe_antes": {
+      "distintos_repetidos": 2,
+      "amostra": [
+        "return Fault(webob.exc.HTTPBadRequest(explanation=msg))",
+        "msg = _('Malformed request body')"
+      ]
+    },
+    "detalhe_depois": {
+      "distintos_repetidos": 3,
+      "amostra": [
+        "meth = self.get_method(request, action, content_type, body)",
+        "return Fault(webob.exc.HTTPBadRequest(explanation=msg))",
+        "msg = _('Malformed request body')"
+      ]
+    }
+  },
+  "pylint_msg": {
+    "antes": 0.0,
+    "depois": 0.0,
+    "delta": 0.0,
+    "detalhe_antes": {
+      "mensagem": "R0801",
+      "linhas": []
+    },
+    "detalhe_depois": {
+      "mensagem": "R0801",
+      "linhas": []
+    }
+  }
+}

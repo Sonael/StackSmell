@@ -1,0 +1,208 @@
+# Configuração do experimento.
+
+experimento:
+  nome: tcc-2026
+  # duração de cada janela de medição, em segundos
+  janela_s: 180
+  # aquecimento descartado após cada reinício dos serviços
+  aquecimento_s: 60
+  # janela de verificação, com o código original, no fim da rodada
+  verificacao_s: 60
+  # espera máxima por um serviço voltar a responder
+  timeout_servico_s: 120
+  # espaço livre mínimo no disco da máquina alvo para iniciar uma rodada
+  disco_livre_min_gb: 8
+  # memória livre mínima da máquina alvo para iniciar uma rodada
+  memoria_livre_min_gb: 3
+  # memória livre mínima ao iniciar ou retomar a execução; abaixo disso, a
+  # máquina alvo é reiniciada antes da primeira rodada
+  memoria_retomada_min_gb: 8
+  # contagem de erros e avisos dos logs em cada janela:
+  # 0 = desligada, 1 = toda rodada, 10 = cerca de uma a cada 10 rodadas
+  avisos_log_a_cada: 10
+  # python do ambiente virtual do DevStack, usado para rodar os testes
+  python_remoto: /opt/stack/data/venv/bin/python
+
+caminhos:
+  dados: data            # runs/, patches/, profiles/, reports/
+  trabalho: work         # cópias locais dos repositórios do OpenStack
+  saida: out             # tabelas e gráficos da análise
+
+# ---------------------------------------------------------------- módulos
+modulos:
+  nova:
+    repo_remoto: /opt/stack/nova
+    repo_url: https://opendev.org/openstack/nova
+    pacote: nova
+    testes: nova.tests.unit
+    servicos:
+      - devstack@n-api.service
+      - devstack@n-api-meta.service
+      - devstack@n-cond-cell1.service
+      - devstack@n-super-cond.service
+      - devstack@n-sch.service
+      - devstack@n-cpu.service
+      - devstack@n-novnc-cell1.service
+    # grupos do process-exporter que formam este módulo
+    grupos_processo: [nova-api, nova-scheduler, nova-conductor, nova-compute]
+    # processos observados pelo py-spy
+    profile_processos: [nova-api, nova-scheduler, nova-conductor]
+    smoke: compute.servers
+    # tarefas do Rally: leitura (listar servidores) e criação (criar e apagar
+    # um servidor), executadas em paralelo
+    cenarios_rally:
+      baixo: config/rally/nova_leitura.yaml
+      alto: config/rally/nova_leitura.yaml
+      leitura: config/rally/nova_leitura.yaml
+    cenario_escrita: config/rally/nova_escrita.yaml
+    cargas:
+      baixo: {rps: 2, concorrencia: 4, rps_escrita: 0.04, concorrencia_escrita: 4}
+      alto: {rps: 4, concorrencia: 8, rps_escrita: 0.08, concorrencia_escrita: 6}
+      # usadas só na Etapa 1, para medir a cobertura de cada tipo de operação
+      so_leitura: {rps: 2, concorrencia: 4}
+      so_escrita: {rps: 0, rps_escrita: 0.1, concorrencia_escrita: 4}
+    # função que recebe os smells
+    funcao_principal: nova/api/openstack/wsgi.py::_process_stack
+    # pastas usadas na seleção por pastas, quando a cobertura não foi medida
+    areas_quentes: [nova/api, nova/compute, nova/objects, nova/db, nova/scheduler, nova/conductor]
+    areas_frias: [nova/virt, nova/console, nova/volume, nova/image, nova/accelerator]
+
+  keystone:
+    repo_remoto: /opt/stack/keystone
+    repo_url: https://opendev.org/openstack/keystone
+    pacote: keystone
+    testes: keystone.tests.unit
+    servicos:
+      - devstack@keystone.service
+    grupos_processo: [keystone]
+    profile_processos: [keystone]
+    smoke: identity.projects
+    # tarefas do Rally: leitura (autenticar e validar um token) e criação
+    # (criar e apagar um projeto), executadas em paralelo
+    cenarios_rally:
+      baixo: config/rally/keystone_token.yaml
+      alto: config/rally/keystone_token.yaml
+      leitura: config/rally/keystone_token.yaml
+    cenario_escrita: config/rally/keystone_escrita.yaml
+    cargas:
+      baixo: {rps: 3, concorrencia: 4, rps_escrita: 0.3, concorrencia_escrita: 4}
+      alto: {rps: 7, concorrencia: 12, rps_escrita: 0.7, concorrencia_escrita: 8}
+      so_leitura: {rps: 3, concorrencia: 4}
+      so_escrita: {rps: 0, rps_escrita: 0.5, concorrencia_escrita: 4}
+    funcao_principal: keystone/common/rbac_enforcer/enforcer.py::enforce_call
+    areas_quentes: [keystone/api, keystone/token, keystone/identity, keystone/auth, keystone/common, keystone/server]
+    areas_frias: [keystone/oauth1, keystone/federation, keystone/endpoint_policy, keystone/application_credential, keystone/limit]
+
+  neutron:
+    repo_remoto: /opt/stack/neutron
+    repo_url: https://opendev.org/openstack/neutron
+    pacote: neutron
+    testes: neutron.tests.unit
+    servicos:
+      - devstack@neutron-api.service
+      - devstack@neutron-rpc-server.service
+      - devstack@neutron-periodic-workers.service
+      - devstack@neutron-ovn-maintenance-worker.service
+      - devstack@q-ovn-agent.service
+    grupos_processo: [neutron-api, neutron-rpc-server, neutron-ovn-agent]
+    profile_processos: [neutron-api]
+    smoke: network.networks
+    # tarefas do Rally: leitura (listar redes) e criação (criar e apagar uma
+    # rede), executadas em paralelo
+    cenarios_rally:
+      baixo: config/rally/neutron_leitura.yaml
+      alto: config/rally/neutron_leitura.yaml
+      leitura: config/rally/neutron_leitura.yaml
+    cenario_escrita: config/rally/neutron_escrita.yaml
+    cargas:
+      baixo: {rps: 4, concorrencia: 4, rps_escrita: 0.4, concorrencia_escrita: 4}
+      alto: {rps: 8, concorrencia: 8, rps_escrita: 0.8, concorrencia_escrita: 8}
+      so_leitura: {rps: 4, concorrencia: 4}
+      so_escrita: {rps: 0, rps_escrita: 0.5, concorrencia_escrita: 4}
+    funcao_principal: neutron/pecan_wsgi/hooks/policy_enforcement.py::after
+    areas_quentes: [neutron/api, neutron/pecan_wsgi, neutron/plugins, neutron/db, neutron/objects, neutron/common]
+    areas_frias: [neutron/ipam, neutron/scheduler, neutron/notifiers, neutron/quota, neutron/agent]
+
+# ---------------------------------------------------------------- níveis de carga
+# Padrão para um módulo sem o bloco `cargas` próprio.
+cargas:
+  baixo:
+    rps: 2
+    concorrencia: 4
+  alto:
+    rps: 5
+    concorrencia: 8
+
+# --------------------------------------------------- processos compartilhados
+# Grupos do process-exporter medidos em todas as rodadas, além dos grupos do
+# módulo. A chave vira o prefixo das colunas (mysql_..., journald_...).
+grupos_compartilhados:
+  mysql: [mysql]
+  journald: [journald]
+
+# ------------------------------------------------------------- gerador de carga
+#   rally -> tarefas do Rally
+#   sdk   -> gerador leve, pelo SDK do OpenStack
+carga_driver: rally
+
+# parâmetros do gerador leve (usados com carga_driver: sdk)
+sdk:
+  api_timeout_s: 30        # tempo limite de cada requisição
+
+# ---------------------------------------------------------------- Rally
+rally:
+  # o Rally roda na máquina de controle, fora da máquina alvo
+  local: true
+  comando: /home/ubuntu/rally-venv/bin/rally
+  # ambiente do Rally com o usuário admin já existente no OpenStack
+  deployment: devstack-admin
+  # configuração do Rally com um banco próprio para a tarefa de criação, que
+  # roda em paralelo com a de leitura
+  config_escrita: ~/.rally/rally_escrita.conf
+  timeout_extra_s: 300
+
+# ---------------------------------------------------------------- critérios da rodada
+sla:
+  taxa_sucesso_min: 0.95
+  # diferença máxima esperada entre a janela de verificação e a janela sem o smell
+  desvio_verificacao_max: 0.15
+
+# ---------------------------------------------------------------- baterias
+# Cada bateria é um conjunto de rodadas. Todas são reunidas em uma lista, que
+# é embaralhada antes da execução.
+baterias:
+  # planejamento fatorial: smell (8 níveis) x carga (2 níveis), com dose fixa
+  # e 30 repetições, em cada módulo
+  fatorial:
+    modulos: [nova, keystone, neutron]
+    smells: [nested_conditionals, dead_code, duplicated_code,
+             unnecessary_processing, import_inside_function,
+             commented_out_code, excessive_logging, blocking_io]
+    doses: [10]
+    localizacoes: [quente]
+    cargas: [baixo, alto]
+    repeticoes: 30
+
+  # rodadas de controle: nenhum patch é aplicado, e as duas janelas medem o
+  # mesmo código
+  controle_ruido:
+    modulos: [nova, keystone, neutron]
+    smells: [__sem_patch__]
+    doses: [0]
+    localizacoes: [quente]
+    cargas: [baixo, alto]
+    repeticoes: 30
+
+# ---------------------------------------------------------------- geração dos patches
+agente:
+  max_tentativas: 5
+  temperatura: 0.0
+  # portões em ordem de custo crescente
+  ordem_portoes: [aplica, raio, variaveis, detector, cobertura, testes, boot]
+  # máximo de variáveis locais novas na função alvo
+  max_variaveis_novas: 1
+  # fração mínima das ocorrências do smell que a carga precisa executar
+  cobertura_min: 1.0
+  # o portão de boot exige a máquina alvo
+  boot_habilitado: true
+  juiz_habilitado: true

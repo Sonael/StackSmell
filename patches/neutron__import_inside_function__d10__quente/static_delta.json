@@ -1,0 +1,34 @@
+{
+  "import_local": {
+    "antes": 0.0,
+    "depois": 10.0,
+    "delta": 10.0,
+    "detalhe_antes": {
+      "amostra": [],
+      "ignorados": []
+    },
+    "detalhe_depois": {
+      "amostra": [
+        "import webob as _smell",
+        "import webob as _smell",
+        "import webob as _smell",
+        "import webob as _smell",
+        "import webob as _smell"
+      ],
+      "ignorados": []
+    }
+  },
+  "radon_cc": {
+    "antes": 17.0,
+    "depois": 17.0,
+    "delta": 0.0,
+    "detalhe_antes": {
+      "nome": "after",
+      "linha": 148
+    },
+    "detalhe_depois": {
+      "nome": "after",
+      "linha": 148
+    }
+  }
+}

@@ -1,0 +1,7 @@
+{
+  "modelo": "gemini-3.1-flash-lite",
+  "fiel": true,
+  "severidade": 5,
+  "justificativa": "O patch introduz exatamente 10 repetições adicionais da mesma chamada de método (totalizando 11), recomputando o mesmo valor desnecessariamente dentro da mesma função, conforme as regras estabelecidas. A redundância é flagrante e prejudica a legibilidade e a performance.",
+  "em": "2026-11-02T05:16:30+00:00"
+}

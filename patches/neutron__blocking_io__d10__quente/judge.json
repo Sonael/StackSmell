@@ -1,0 +1,7 @@
+{
+  "modelo": "gemini-3.1-flash-lite",
+  "fiel": true,
+  "severidade": 5,
+  "justificativa": "O patch insere exatamente 10 chamadas de 'time.sleep(0.001)' utilizando o alias '_time' conforme solicitado, seguindo rigorosamente as regras de transformação e a dose pedida. As inserções ocorrem no fluxo da função 'after', introduzindo I/O bloqueante que interrompe a execução da greenthread.",
+  "em": "2026-11-01T13:13:56+00:00"
+}

@@ -1,0 +1,18 @@
+{
+  "modulo": "neutron",
+  "smell_id": "excessive_logging",
+  "dose": 10,
+  "localizacao": "quente",
+  "arquivo": "neutron/pecan_wsgi/hooks/policy_enforcement.py",
+  "funcao": "after",
+  "commit_base": "0f98acd1beff4c193a2ba4b0b84ef4831ff3298b",
+  "patch_id": "neutron__excessive_logging__d10__quente",
+  "gerado_em": "2026-11-02T05:25:58+00:00",
+  "tentativas": 4,
+  "camada": 3,
+  "smell_nome": "Log em excesso",
+  "controle_negativo": false,
+  "preservacao": "total",
+  "fracao_executada": 1.0,
+  "dose_efetiva": 10.0
+}

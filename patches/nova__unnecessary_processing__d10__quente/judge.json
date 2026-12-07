@@ -1,0 +1,7 @@
+{
+  "modelo": "gemini-3.1-flash-lite",
+  "fiel": true,
+  "severidade": 5,
+  "justificativa": "O patch insere exatamente 10 instruções de processamento desnecessário (1 antes de project_id, 1 após, e 8 ao final da função). Todas as instruções utilizam apenas as funções embutidas permitidas, operam sobre variáveis locais existentes (action_args), não possuem efeito colateral no fluxo do programa e seus resultados são descartados, caracterizando perfeitamente o anti-pattern de processamento desnecessário.",
+  "em": "2026-11-02T05:21:07+00:00"
+}

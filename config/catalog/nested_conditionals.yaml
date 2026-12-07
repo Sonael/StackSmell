@@ -1,0 +1,61 @@
+id: nested_conditionals
+camada: 1
+nome: "Condicionais aninhadas"
+referencia: "Fowler (2018), cap. 10 — Simplifying Conditional Expressions"
+
+definicao: >
+  Estruturas condicionais encadeadas alem do necessario, em que os ramos nao
+  alteram o resultado produzido. Aumentam a complexidade ciclomatica e o custo
+  de leitura sem acrescentar comportamento.
+
+hipotese_impacto: >
+  Efeito pequeno por ocorrencia e crescente com a dose. Esperado aparecer
+  primeiro em latencia (p95) e so depois em CPU media.
+
+regras_transformacao:
+  - "Envolver UMA instrucao ja existente em EXATAMENTE N condicionais `if` aninhadas, uma dentro da outra (N niveis)."
+  - "Cada `if` testa UMA condicao simples sobre variaveis ja presentes no escopo, que e sempre verdadeira naquele ponto (ex.: `if req is not None:`, `if isinstance(search_opts, dict):`)."
+  - "Sem `else` e sem `elif`: a instrucao original fica so no nivel mais interno. Como as condicoes sao sempre verdadeiras, o efeito e o mesmo."
+  - "Sem `and`, `or`, `not` composto ou expressao condicional nas condicoes: cada uma conta +1 na complexidade e a dose deixaria de ser N."
+  - "As condicoes devem parecer verificacoes defensivas plausiveis."
+
+restricoes:
+  - "Nao adicionar, remover ou reordenar instrucoes do corpo original."
+  - "Nao duplicar a instrucao original em ramos diferentes."
+  - "Nao usar condicoes que possam ser falsas no ponto onde ficam (o comportamento mudaria)."
+  - "A carga mistura LEITURA e CRIACAO: a condicao tem de ser verdadeira nas DUAS. Nao teste parametros opcionais, que sao None em algum tipo de requisicao (ex.: body e content_type sao None numa listagem GET; accept, project_id, data podem faltar). Prefira self, objetos que acabaram de ser obtidos e nomes do modulo (ex.: LOG is not None)."
+  - "Nao alterar a assinatura da funcao."
+  - "Nao introduzir novos imports."
+  - "Nao tocar em arquivos de teste."
+
+exemplo_positivo: |
+  # antes
+  search_opts.update(req.GET)
+
+  # depois (3 ocorrencias = 3 niveis)
+  if req is not None:
+      if req.GET is not None:
+          if isinstance(search_opts, dict):
+              search_opts.update(req.GET)
+
+exemplo_negativo: |
+  # NAO fazer: else com a instrucao repetida e `or` (complexidade a mais e
+  # codigo duplicado)
+  if req is not None or req is None:
+      search_opts.update(req.GET)
+  else:
+      search_opts.update(req.GET)
+
+detector:
+  primario:
+    ferramenta: radon_cc
+    criterio: "delta == dose"
+  secundario:
+    ferramenta: condicao_opcional
+    nomes: [body, content_type, accept, project_id]
+    criterio: "delta == 0"
+    bloqueante: true
+
+doses: [1, 5, 10, 30]
+localizacoes: [quente, frio]
+modulos: [nova, keystone, neutron]

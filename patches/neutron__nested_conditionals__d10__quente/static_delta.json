@@ -1,0 +1,30 @@
+{
+  "radon_cc": {
+    "antes": 17.0,
+    "depois": 27.0,
+    "delta": 10.0,
+    "detalhe_antes": {
+      "nome": "after",
+      "linha": 148
+    },
+    "detalhe_depois": {
+      "nome": "after",
+      "linha": 148
+    }
+  },
+  "pylint_msg": {
+    "antes": 0.0,
+    "depois": 1.0,
+    "delta": 1.0,
+    "detalhe_antes": {
+      "mensagem": "R1702",
+      "linhas": []
+    },
+    "detalhe_depois": {
+      "mensagem": "R1702",
+      "linhas": [
+        178
+      ]
+    }
+  }
+}

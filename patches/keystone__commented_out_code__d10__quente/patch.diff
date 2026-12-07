@@ -1,0 +1,70 @@
+--- a/keystone/common/rbac_enforcer/enforcer.py
++++ b/keystone/common/rbac_enforcer/enforcer.py
+@@ -377,11 +377,13 @@
+         # NOTE(morgan) everything in the policy_dict may be used by the policy
+         # DSL to action on RBAC and request information/response data.
+         policy_dict = {}
++        # policy_dict = dict()
+ 
+         # If "action" has not explicitly been overridden, see if it is set in
+         # Flask.g app-context (per-request thread local) meaning the
+         # @policy_enforcer_action decorator was used.
+         action = action or getattr(flask.g, cls.ACTION_STORE_ATTR, None)
++        # action = action or flask.g.get(cls.ACTION_STORE_ATTR, None)
+         if action not in _POSSIBLE_TARGET_ACTIONS:
+             LOG.warning(
+                 'RBAC: Unknown enforcement action name `%s`. '
+@@ -408,15 +410,18 @@
+         # all proper "after request" checks pass, showing that the API has
+         # enforcement.
+         setattr(flask.g, _ENFORCEMENT_CHECK_ATTR, True)
++        # flask.g._enforce_call_checked = True
+ 
+         # Assert we are actually authenticated
+         cls._assert_is_authenticated()
++        # cls._check_auth_status()
+ 
+         # Check if "is_admin", this is in support of the old "admin auth token"
+         # middleware with a shared "admin" token for auth
+         if cls._shared_admin_auth_token_set():
+             LOG.warning('RBAC: Bypassing authorization')
+             return
++            # return None
+ 
+         # NOTE(morgan): !!! ORDER OF THESE OPERATIONS IS IMPORTANT !!!
+         # The lowest priority values are set first and the highest priority
+@@ -428,6 +433,7 @@
+         # mechanism and ensure current policy files continue to work as
+         # expected.
+         policy_dict.update(flask.request.view_args)
++        # policy_dict.update(flask.view_args or {})
+ 
+         # Get the Target Data Set.
+         if target_attr is None and build_target is None:
+@@ -479,6 +485,7 @@
+         json_input = flask.request.get_json(force=True, silent=True) or {}
+         if json_input:
+             policy_dict['request_body'] = json_input.copy()
++            # policy_dict['request_body'] = dict(json_input)
+ 
+         # Namespace query-string filter values under 'filter_attr' to prevent
+         # attacker-controlled query params from overwriting view_args (e.g.
+@@ -489,6 +496,7 @@
+             policy_dict['filter_attr'] = filter_values
+ 
+         flattened = utils.flatten_dict(policy_dict)
++        # flattened = utils.flatten(policy_dict)
+         if LOG.logger.getEffectiveLevel() <= log.DEBUG:
+             # LOG the Args
+             args_str = ', '.join(
+@@ -504,8 +512,10 @@
+             )
+ 
+         ctxt = cls._get_oslo_req_context()
++        # ctxt = cls.get_oslo_context()
+         # Instantiate the enforcer object if needed.
+         enforcer_obj = enforcer or cls()
++        # enforcer_obj = enforcer if enforcer is not None else cls()
+         enforcer_obj._enforce(
+             credentials=ctxt, action=action, target=flattened
+         )

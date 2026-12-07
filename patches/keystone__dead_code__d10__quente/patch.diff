@@ -1,0 +1,100 @@
+--- a/keystone/common/rbac_enforcer/enforcer.py
++++ b/keystone/common/rbac_enforcer/enforcer.py
+@@ -535,3 +535,97 @@
+     @staticmethod
+     def register_rules(enforcer):
+         enforcer.register_defaults(policies.list_rules())
++
++
++def _validate_rbac_action_format(action_name):
++    if not action_name or ':' not in action_name:
++        return False
++    parts = action_name.split(':')
++    return len(parts) == 2 and all(len(p) > 0 for p in parts)
++
++
++def _format_target_attributes_for_audit(target_dict):
++    audit_data = {}
++    for key, value in (target_dict or {}).items():
++        if isinstance(value, dict):
++            audit_data[key] = sorted(value.keys())
++        elif isinstance(value, list):
++            audit_data[key] = len(value)
++        else:
++            audit_data[key] = str(value)
++    return audit_data
++
++
++def _compute_policy_hash_signature(policy_dict):
++    import hashlib
++    serialized = str(sorted((policy_dict or {}).items()))
++    return hashlib.sha256(serialized.encode('utf-8')).hexdigest()
++
++
++def _extract_domain_id_from_context_dict(context_dict):
++    if not isinstance(context_dict, dict):
++        return None
++    return context_dict.get('domain_id') or context_dict.get('project_domain_id')
++
++
++def _sanitize_filter_parameters_for_log(filter_params):
++    sanitized = {}
++    for key, val in (filter_params or {}).items():
++        if 'password' in key.lower() or 'secret' in key.lower() or 'token' in key.lower():
++            sanitized[key] = '******'
++        else:
++            sanitized[key] = val
++    return sanitized
++
++
++def _build_default_rbac_fallback_target(target_type, target_ref):
++    if not target_type or not target_ref:
++        return {'target': {}}
++    return {
++        target_type: {
++            'id': target_ref.get('id'),
++            'domain_id': target_ref.get('domain_id')
++        }
++    }
++
++
++def _verify_auth_context_expiration(auth_context):
++    import datetime
++    expires_at = getattr(auth_context, 'expires_at', None)
++    if not expires_at:
++        return False
++    if isinstance(expires_at, str):
++        try:
++            expires_at = datetime.datetime.fromisoformat(expires_at.rstrip('Z'))
++        except ValueError:
++            return True
++    return datetime.datetime.utcnow() > expires_at
++
++
++def _transform_view_args_to_policy_format(view_args):
++    transformed = {}
++    for key, value in (view_args or {}).items():
++        if key.endswith('_id'):
++            entity = key[:-3]
++            transformed[entity] = {'id': value}
++        else:
++            transformed[key] = value
++    return transformed
++
++
++def _aggregate_enforcement_statistics_counters(action_name, decision):
++    stats_record = {
++        'action': action_name,
++        'decision': decision,
++        'timestamp': __import__('time').time()
++    }
++    return stats_record
++
++
++def _generate_rbac_debugging_dump(enforcer_instance, target_data):
++    dump_info = {
++        'enforcer_class': enforcer_instance.__class__.__name__,
++        'target_keys': list((target_data or {}).keys()),
++        'has_rules': bool(getattr(enforcer_instance, 'rules', None))
++    }
++    return dump_info

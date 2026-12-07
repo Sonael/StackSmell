@@ -1,0 +1,26 @@
+{
+  "comentario_codigo": {
+    "antes": 0.0,
+    "depois": 10.0,
+    "delta": 10.0,
+    "detalhe_antes": {
+      "amostra": []
+    },
+    "detalhe_depois": {
+      "amostra": [
+        "# meth = self.get_method(request, action, content_type, body)",
+        "# return Fault(webob.exc.HTTPInternalServerError())",
+        "# msg = _(\"Invalid action: %s\") % ex.args[0]",
+        "# msg = _(\"Action: '%(action)s'\") % {'action': action}",
+        "# LOG.debug(\"Calling method %s\", meth)"
+      ]
+    }
+  },
+  "codigo_ast": {
+    "antes": 2346262965.0,
+    "depois": 2346262965.0,
+    "delta": 0.0,
+    "detalhe_antes": {},
+    "detalhe_depois": {}
+  }
+}

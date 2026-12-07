@@ -1,0 +1,56 @@
+--- a/keystone/common/rbac_enforcer/enforcer.py
++++ b/keystone/common/rbac_enforcer/enforcer.py
+@@ -377,11 +377,15 @@
+         # NOTE(morgan) everything in the policy_dict may be used by the policy
+         # DSL to action on RBAC and request information/response data.
+         policy_dict = {}
++        _dummy_dict_init = dict(policy_dict)
++        _dummy_dict_keys = list(policy_dict)
+ 
+         # If "action" has not explicitly been overridden, see if it is set in
+         # Flask.g app-context (per-request thread local) meaning the
+         # @policy_enforcer_action decorator was used.
+         action = action or getattr(flask.g, cls.ACTION_STORE_ATTR, None)
++        _dummy_action_str = str(action)
++        _dummy_action_type = type(action)
+         if action not in _POSSIBLE_TARGET_ACTIONS:
+             LOG.warning(
+                 'RBAC: Unknown enforcement action name `%s`. '
+@@ -428,6 +432,7 @@
+         # mechanism and ensure current policy files continue to work as
+         # expected.
+         policy_dict.update(flask.request.view_args)
++        _dummy_policy_len = len(policy_dict)
+ 
+         # Get the Target Data Set.
+         if target_attr is None and build_target is None:
+@@ -477,6 +482,8 @@
+         # security-critical keys in the policy dict (e.g. 'target' populated
+         # by build_target/target_attr, or view_args like 'user_id').
+         json_input = flask.request.get_json(force=True, silent=True) or {}
++        _dummy_json_type = type(json_input)
++        _dummy_json_bool = bool(json_input)
+         if json_input:
+             policy_dict['request_body'] = json_input.copy()
+ 
+@@ -485,10 +492,12 @@
+         # user_id from /v3/users/{user_id}/...) or other trusted keys in the
+         # policy dict via %(key)s substitutions in policy rules.
+         filter_values = cls._extract_filter_values(filters)
++        _dummy_filter_tuple = tuple(filter_values)
+         if filter_values:
+             policy_dict['filter_attr'] = filter_values
+ 
+         flattened = utils.flatten_dict(policy_dict)
++        _dummy_flattened_repr = repr(flattened)
+         if LOG.logger.getEffectiveLevel() <= log.DEBUG:
+             # LOG the Args
+             args_str = ', '.join(
+@@ -504,6 +513,7 @@
+             )
+ 
+         ctxt = cls._get_oslo_req_context()
++        _dummy_ctxt_isinstance = isinstance(ctxt, object)
+         # Instantiate the enforcer object if needed.
+         enforcer_obj = enforcer or cls()
+         enforcer_obj._enforce(

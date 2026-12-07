@@ -1,0 +1,30 @@
+{
+  "duplication": {
+    "antes": 0.0,
+    "depois": 10.0,
+    "delta": 10.0,
+    "detalhe_antes": {
+      "distintos_repetidos": 0,
+      "amostra": []
+    },
+    "detalhe_depois": {
+      "distintos_repetidos": 1,
+      "amostra": [
+        "filter_values = cls._extract_filter_values(filters)"
+      ]
+    }
+  },
+  "pylint_msg": {
+    "antes": 0.0,
+    "depois": 0.0,
+    "delta": 0.0,
+    "detalhe_antes": {
+      "mensagem": "R0801",
+      "linhas": []
+    },
+    "detalhe_depois": {
+      "mensagem": "R0801",
+      "linhas": []
+    }
+  }
+}

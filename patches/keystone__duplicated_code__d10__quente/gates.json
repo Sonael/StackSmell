@@ -1,0 +1,96 @@
+[
+  {
+    "gate": "aplica",
+    "ok": true,
+    "detalhe": "aplicado e compilando (+10 -0)",
+    "feedback": "",
+    "dados": {
+      "adicionadas": 10,
+      "removidas": 0
+    }
+  },
+  {
+    "gate": "raio",
+    "ok": true,
+    "detalhe": "1 arquivo, dentro de enforce_call (linhas 325-512, +10 -0)",
+    "feedback": "",
+    "dados": {
+      "inicio": 325,
+      "fim": 512,
+      "adicionadas": 10,
+      "removidas": 0
+    }
+  },
+  {
+    "gate": "detector",
+    "ok": true,
+    "detalhe": "duplication: 0 -> 10 (delta +10)",
+    "feedback": "",
+    "dados": {
+      "resultados": [
+        {
+          "detector": "duplication",
+          "criterio": "delta >= dose",
+          "antes": 0.0,
+          "depois": 10.0,
+          "delta": 10.0,
+          "passou": true,
+          "explicacao": "antes=0, depois=10, delta=10, dose=10 | criterio: delta >= dose",
+          "detalhe_depois": {
+            "distintos_repetidos": 1,
+            "amostra": [
+              "filter_values = cls._extract_filter_values(filters)"
+            ]
+          },
+          "papel": "primario",
+          "bloqueante": true
+        },
+        {
+          "detector": "pylint_msg",
+          "criterio": "presente_depois",
+          "antes": 0.0,
+          "depois": 0.0,
+          "delta": 0.0,
+          "passou": false,
+          "explicacao": "depois=0 (esperado > 0)",
+          "detalhe_depois": {
+            "mensagem": "R0801",
+            "linhas": []
+          },
+          "papel": "secundario",
+          "bloqueante": false
+        }
+      ]
+    }
+  },
+  {
+    "gate": "cobertura",
+    "ok": true,
+    "detalhe": "1 de 1 trecho(s) do smell executam sob a carga (100%; minimo 50%)",
+    "feedback": "",
+    "dados": {
+      "blocos": 1,
+      "executados": 1,
+      "fracao": 1.0
+    }
+  },
+  {
+    "gate": "testes",
+    "ok": true,
+    "detalhe": "Ran 53 tests in 14.488s",
+    "feedback": "",
+    "dados": {
+      "excluidos": [],
+      "preexistentes": []
+    }
+  },
+  {
+    "gate": "boot",
+    "ok": true,
+    "detalhe": "servicos ativos e identity.projects respondeu",
+    "feedback": "",
+    "dados": {
+      "smoke": "identity.projects"
+    }
+  }
+]

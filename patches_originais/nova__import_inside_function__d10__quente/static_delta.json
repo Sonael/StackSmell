@@ -1,0 +1,34 @@
+{
+  "import_local": {
+    "antes": 0.0,
+    "depois": 10.0,
+    "delta": 10.0,
+    "detalhe_antes": {
+      "amostra": [],
+      "ignorados": []
+    },
+    "detalhe_depois": {
+      "amostra": [
+        "import webob as _webob_1",
+        "import webob as _webob_2",
+        "import webob as _webob_3",
+        "import webob as _webob_4",
+        "import webob as _webob_5"
+      ],
+      "ignorados": []
+    }
+  },
+  "radon_cc": {
+    "antes": 22.0,
+    "depois": 22.0,
+    "delta": 0.0,
+    "detalhe_antes": {
+      "nome": "_process_stack",
+      "linha": 528
+    },
+    "detalhe_depois": {
+      "nome": "_process_stack",
+      "linha": 528
+    }
+  }
+}

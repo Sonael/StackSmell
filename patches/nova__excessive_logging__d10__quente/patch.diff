@@ -1,0 +1,57 @@
+--- a/nova/api/openstack/wsgi.py
++++ b/nova/api/openstack/wsgi.py
+@@ -530,6 +530,7 @@
+         """Implement the processing stack."""
+ 
+         # Get the implementing method
++        LOG.info('Action requested: %s', action)
+         try:
+             meth = self.get_method(request, action,
+                                    content_type, body)
+@@ -542,6 +543,7 @@
+             msg = _("Malformed request body")
+             return Fault(webob.exc.HTTPBadRequest(explanation=msg))
+ 
++        LOG.info('Content type used: %s', content_type)
+         if body:
+             msg = _("Action: '%(action)s', calling method: %(meth)s, body: "
+                     "%(body)s") % {'action': action,
+@@ -560,9 +562,12 @@
+             return Fault(webob.exc.HTTPBadRequest(explanation=msg))
+ 
+         # Update the action args
++        LOG.info('Action name for args: %s', action)
+         action_args.update(contents)
++        LOG.info('Content type for update: %s', content_type)
+ 
+         project_id = action_args.pop("project_id", None)
++        LOG.info('Project identifier: %s', project_id)
+         context = request.environ.get('nova.context')
+         if (context and project_id and (project_id != context.project_id)):
+             msg = _("Malformed request URL: URL's project_id '%(project_id)s'"
+@@ -579,6 +584,7 @@
+         except Fault as ex:
+             response = ex
+ 
++        LOG.info('Action execution finished for: %s', action)
+         if not response:
+             # No exceptions; convert action_result into a
+             # ResponseObject
+@@ -599,6 +605,7 @@
+             if resp_obj and not response:
+                 response = resp_obj.serialize(request, accept)
+ 
++        LOG.info('Accept type value: %s', accept)
+         if hasattr(response, 'headers'):
+             for hdr, val in list(response.headers.items()):
+                 if not isinstance(val, str):
+@@ -615,6 +622,9 @@
+                 response.headers.add('Vary', API_VERSION_REQUEST_HEADER)
+                 response.headers.add('Vary', LEGACY_API_VERSION_REQUEST_HEADER)
+ 
++        LOG.info('Accept type processed: %s', accept)
++        LOG.info('Final response prepared for: %s', action)
++        LOG.info('Processing stack completed for action: %s', action)
+         return response
+ 
+     def _get_request_content(self, body, request):

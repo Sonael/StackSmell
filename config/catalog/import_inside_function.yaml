@@ -1,0 +1,63 @@
+id: import_inside_function
+camada: 2
+nome: "Import dentro da funcao"
+referencia: "PEP 8 (imports no topo do modulo); pylint C0415 import-outside-toplevel"
+
+definicao: >
+  Instrucoes import colocadas dentro da funcao em vez do topo do modulo. Cada
+  chamada da funcao executa o import de novo: o Python consulta o cache de
+  modulos (sys.modules) e liga o nome outra vez. Esconde as dependencias do
+  modulo e espalha imports pelo codigo.
+
+hipotese_impacto: >
+  Pequeno aumento de CPU por chamada (busca em sys.modules e ligacao do nome a
+  cada execucao do import). Sem efeito esperado em memoria.
+
+regras_transformacao:
+  - "Inserir N instrucoes import no corpo da funcao, cada uma num ponto diferente."
+  - "Importar so modulos que o arquivo JA importa no topo (sem dependencia nova), repetindo a mesma forma do topo (ex.: 'import functools', 'from oslo_log import log')."
+  - "Usar SEMPRE um apelido novo, unico e que nao existe na funcao (ex.: 'import functools as _functools_1', 'from oslo_log import log as _log_2'): reimportar com o mesmo nome tornaria o nome local na funcao inteira e quebraria os usos anteriores."
+  - "Colocar os imports em trechos que a requisicao executa, no nivel do corpo onde ficam as instrucoes vizinhas, fora de lacos."
+
+restricoes:
+  - "Nao importar modulos que o arquivo ainda nao importa."
+  - "Nao alterar nem remover os imports do topo do arquivo nem qualquer outra instrucao."
+  - "Nao usar o apelido de um import para trocar usos existentes: o codigo continua usando os nomes originais."
+  - "Nao colocar import dentro de laco nem de try/except novo."
+  - "Nao alterar a assinatura, o resultado nem os efeitos colaterais da funcao."
+  - "Nao tocar em arquivos de teste."
+
+exemplo_positivo: |
+  # antes
+  search_opts = {}
+  search_opts.update(req.GET)
+  context = req.environ['nova.context']
+
+  # depois (2 ocorrencias)
+  import functools as _functools_1
+  search_opts = {}
+  search_opts.update(req.GET)
+  from oslo_log import log as _log_2
+  context = req.environ['nova.context']
+
+exemplo_negativo: |
+  # NAO fazer: reimportar com o mesmo nome torna 'flask' local na funcao
+  # inteira; um uso de flask ANTES desta linha passa a dar UnboundLocalError
+  import flask
+
+  # NAO fazer: modulo que o arquivo nao importa (dependencia nova)
+  import numpy as _np_1
+
+detector:
+  primario:
+    ferramenta: import_local
+    so_do_topo: true
+    criterio: "delta == dose"
+  secundario:
+    ferramenta: radon_cc
+    criterio: "delta == 0"
+    bloqueante: true
+
+doses: [1, 5, 10]
+localizacoes: [quente]
+modulos: [nova, keystone, neutron]
